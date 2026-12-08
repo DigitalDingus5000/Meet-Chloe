@@ -155,7 +155,7 @@ const EPISODE1_SCENES = {
       ],
       choices: [
         {
-          label: "Unbothered—hands in your pockets, letting the morning come to you.",
+          label: "Hands in your pockets, leaning back against the brick as the morning bell rings.",
           action: () => {
             applyWarmup({ control: 4, luck: 3 });
             state.warmupComplete = true;
@@ -275,7 +275,7 @@ const EPISODE1_SCENES = {
                 applyTone("tease", { chloeDirect: true, targetNpc: "chloe", memoryTag: "ep1_chloe_coffee_tease", memoryText: "Teased Chloe about her iced coffee in Row Three." });
                 state.mem.chloeBeat1Reaction = chloeReplyVar(
                   "Chloe's eyes catch yours with a quick, warm spark—\"Careful, you're already pushing your luck before roll call.\"",
-                  "Chloe gives a thin, measured nod—\"Half a cup isn't enough to make me care,\" she replies coolly."
+                  "Chloe gives a single flat nod—\"Half a cup isn't enough to make me care,\" she replies coolly."
                 );
                 advanceGetToKnowYouBeat();
                 goToScene("ep1_chloe_arrival_beat");
@@ -348,7 +348,7 @@ const EPISODE1_SCENES = {
               action: () => {
                 applyTone("factual", { chloeDirect: true, targetNpc: "chloe", memoryTag: "ep1_validated_chloe_notes", memoryText: "Acknowledged Chloe's case-study prep without making a scene." });
                 state.mem.chloeBeat2Reaction = chloeReplyVar(
-                  "Chloe looks up with genuine interest—\"You actually checked the reading order too?\"",
+                  "Chloe stops tapping her pen and turns the page toward you—\"You actually checked the reading order too?\"",
                   "Chloe gives a brief nod—\"Yeah. It was on the sheet.\""
                 );
                 advanceGetToKnowYouBeat();
@@ -423,8 +423,8 @@ const EPISODE1_SCENES = {
               action: () => {
                 applyTone("complimentary", { chloeDirect: true, targetNpc: "chloe", memoryTag: "ep1_chloe_encouraged", memoryText: "Told Chloe she shouldn't have to hide taking her future seriously." });
                 state.mem.chloeBeat3Reaction = chloeReplyVar(
-                  "Chloe looks up with a softer, genuinely grateful expression before letting her fingers slip free—\"Thanks for saying that.\"",
-                  "Chloe looks down at her notes for a second longer than usual before letting her fingers slip free—the defensive tension around her shoulders easing slightly."
+                  "Chloe looks up letting her shoulders drop an inch before letting her fingers slip free—\"Thanks for saying that.\"",
+                  "Chloe looks down at her notes for a second longer than usual before letting her fingers slip free—her shoulders dropping a fraction."
                 );
                 advanceGetToKnowYouBeat();
                 goToScene("ep1_chloe_arrival_beat");
@@ -463,7 +463,7 @@ const EPISODE1_SCENES = {
                 applyTone("tease", { chloeDirect: true, targetNpc: "chloe" });
                 state.mem.chloeBeat4Reaction = chloeReplyVar(
                   "Chloe lets out a quiet, warm laugh under her breath, shaking her head with a lingering glance as she locks her screen.",
-                  "Chloe lets out a dry, guarded breath under her breath, shaking her head slightly as she locks her screen."
+                  "Chloe lets out a short breath through her nose, shaking her head slightly as she locks her screen."
                 );
                 advanceGetToKnowYouBeat();
                 goToScene("ep1_chloe_arrival_beat");
@@ -475,7 +475,7 @@ const EPISODE1_SCENES = {
                 applyTone("factual", { chloeDirect: true, targetNpc: "chloe" });
                 state.mem.chloeBeat4Reaction = chloeReplyVar(
                   "Chloe gives a small, engaged nod—leaning in a fraction as if you just named the exact game the two of you are playing.",
-                  "Chloe gives a small, measured nod—guarded and neutral, like she's keeping her own cards close."
+                  "Chloe gives one small nod, her hand flat on the locked phone."
                 );
                 advanceGetToKnowYouBeat();
                 goToScene("ep1_chloe_arrival_beat");
@@ -487,7 +487,7 @@ const EPISODE1_SCENES = {
                 applyTone("complimentary", { chloeDirect: true, targetNpc: "chloe" });
                 state.mem.chloeBeat4Reaction = chloeReplyVar(
                   "\"We'll see if you can keep up first,\" Chloe replies softly, a faint smile lingering at her mouth.",
-                  "\"We'll see,\" Chloe replies coolly, keeping her distance as she sets her phone down."
+                  "\"We'll see,\" Chloe says, setting her phone face-up between you."
                 );
                 advanceGetToKnowYouBeat();
                 goToScene("ep1_chloe_arrival_beat");
@@ -595,7 +595,7 @@ const EPISODE1_SCENES = {
         return {
           text: [
             state.mem.elliotBeat1Reaction || "Elliot turns back to his desk.",
-            "Elliot pushes his glasses up with one knuckle, his posture rigid as a ruler. Even when he tries to sound helpful, his eyes dart across your blank notepad like he's calculating whether you're a threat to his curve.",
+            "Elliot pushes his glasses up with one knuckle, his posture rigid as a ruler. Even when he tries to sound helpful, his eyes dart across your blank notepad measuring whether you're a threat to his curve.",
             "\"Only the top two scores in this seminar get recommended for the spring research fellowship,\" Elliot says quietly, lowering his voice so the back row won't hear. \"Most of the people in here are just coasting on high school reputations.\""
           ],
           choices: [
@@ -603,7 +603,7 @@ const EPISODE1_SCENES = {
               label: "\"Then let them coast. Less competition at the top.\"",
               action: () => {
                 applyTone("factual", { targetNpc: "elliot" });
-                state.mem.elliotBeat2Reaction = "Elliot gives a brief, guarded nod—\"Precisely,\" he says quietly before uncapping a pen.";
+                state.mem.elliotBeat2Reaction = "Elliot aligns two pens parallel to his margin—\"Precisely,\" he says quietly before uncapping a pen.";
                 advanceGetToKnowYouBeat();
                 goToScene("ep1_elliot_arrival_beat");
               }
@@ -647,12 +647,12 @@ const EPISODE1_SCENES = {
           ],
           choices: [
             {
-              label: "Catch Chloe's eye across the aisle with a faint, unbothered half-smile.",
+              label: "Catch Chloe's eye across the aisle lifting your chin an inch.",
               action: () => {
                 adjustChloeMatrix(1, 2);
                 applyTone("tease", { chloeDirect: true, targetNpc: "chloe" });
                 state.mem.elliotBeat3Reaction = chloeReplyVar(
-                  "Chloe catches your smile with an easy, intrigued tilt of her chin before turning back, leaving Elliot scowling silently at the aisle.",
+                  "Chloe catches your smile her eyes lingering a beat longer than usual before turning back, leaving Elliot scowling silently at the aisle.",
                   "Chloe gives a cool, brief nod across the aisle before looking back down, leaving Elliot scowling silently at his notes."
                 );
                 advanceGetToKnowYouBeat();
@@ -857,7 +857,7 @@ const EPISODE1_SCENES = {
               label: "Keep your expression cool and let Malik line up his next move.",
               action: () => {
                 state.control = clamp(state.control + 2, 0, 100);
-                state.mem.backrowBeat3Reaction = "Malik catches your calm expression and grins wider, leaning back on one elbow like he likes how unbothered you stay.";
+                state.mem.backrowBeat3Reaction = "Malik catches your calm expression and grins wider, leaning back on one elbow with a wide grin.";
                 advanceGetToKnowYouBeat();
                 goToScene("ep1_backrow_arrival_beat");
               }
@@ -951,7 +951,7 @@ const EPISODE1_SCENES = {
         ],
         choices: [
           {
-            label: "\"People who act unbothered while secretly color-coding their notebooks.\" (Look straight at Chloe with a smirk)",
+            label: "\"People who act like they don't care while secretly color-coding their notebooks.\" (Look straight at Chloe with a smirk)",
             action: () => {
               applyTone("tease", {
                 chloeDirect: true,
@@ -964,8 +964,8 @@ const EPISODE1_SCENES = {
               state.mem.scene2Reaction = [
                 "Malik barks out a laugh from the top bench, slapping the rail, while Rob lets out a low whistle.",
                 chloeReplyVar(
-                  "Chloe's eyes gleam with a slow, intrigued smirk as she covers her spiral notebook with one hand—\"Careful,\" she murmurs for your ears only. \"You're bold for someone who doesn't know my full schedule yet.\"",
-                  "Chloe's eyes narrow by a fraction as she covers her spiral notebook with one hand—\"Careful,\" she says coolly. \"You don't actually know what I'm doing.\""
+                  "Chloe's eyes gleam one corner of her mouth lifting as she covers her spiral notebook with one hand—\"Careful,\" she murmurs for your ears only. \"You're bold for someone who doesn't know my full schedule yet.\"",
+                  "Chloe slides her forearm over the spiral notebook—\"Careful,\" she says flatly. \"You don't actually know what I'm doing.\""
                 )
               ];
               goToScene("ep1_scene2_reaction");
@@ -982,10 +982,10 @@ const EPISODE1_SCENES = {
               });
               state.rep.rob += 2;
               state.mem.scene2Reaction = [
-                "Rob nods slowly from the back row with genuine respect, and Malik raises two fingers in a quiet salute.",
+                "Rob gives one slow nod from the back row, and Malik raises two fingers in a quiet salute.",
                 chloeReplyVar(
-                  "Chloe's gaze lingers on you with unmistakable curiosity before she takes a slow sip of her iced coffee, a faint smile lingering behind the cup.",
-                  "Chloe's gaze flicks over you briefly before she takes a sip of her iced coffee, keeping her expression composed."
+                  "Chloe's gaze lingers on you a beat longer than necessary before she takes a slow sip of her iced coffee, a faint smile lingering behind the cup.",
+                  "Chloe's gaze flicks over you briefly before she takes a sip of her iced coffee, eyes dropping back to her cup."
                 )
               ];
               goToScene("ep1_scene2_reaction");
@@ -1202,7 +1202,7 @@ const EPISODE1_SCENES = {
           text: [
             state.mem.grillBeat1Reaction || "Chloe rests her elbows on the booth table.",
             state.comfort >= 16
-              ? "Chloe blinks once, caught slightly off guard, before a genuine, unguarded laugh slips out—quieter and warmer than her classroom voice. She twists a paper straw wrapper around one finger."
+              ? "Chloe blinks once, caught slightly off guard, before a real laugh slips out—quieter than her classroom voice. She twists a paper straw wrapper around one finger."
               : "Chloe's eyes narrow a fraction, studying your face across the table before she leans back against the vinyl seat.",
             "\"Editorial styling and creative direction,\" she admits softly, tracing the rim of her water glass. \"Back in my hometown, saying that out loud got you laughed out of guidance counseling. So you put on the right jacket, act like nothing phases you, and get the business degree as cover.\""
           ],
@@ -1213,7 +1213,7 @@ const EPISODE1_SCENES = {
                 applyTone("tease", { chloeDirect: true, targetNpc: "chloe", memoryTag: "ep1_chloe_creative_secret", memoryText: "Learned Chloe's secret passion for editorial styling and creative direction." });
                 state.mem.grillBeat2Reaction = chloeReplyVar(
                   "Chloe laughs quietly, leaning forward—\"Don't call me an art kid to my face and we're good.\"",
-                  "Chloe gives a tight, guarded nod—\"Call it whatever you want.\""
+                  "Chloe gives one tight nod, eyes on the table—\"Call it whatever you want.\""
                 );
                 advanceGetToKnowYouBeat();
                 goToScene("ep1_scene4_pursue");
@@ -1224,7 +1224,7 @@ const EPISODE1_SCENES = {
               action: () => {
                 applyTone("factual", { chloeDirect: true, targetNpc: "chloe", memoryTag: "ep1_chloe_creative_secret", memoryText: "Backed Chloe's plan to use her degree to fund creative direction." });
                 state.mem.grillBeat2Reaction = chloeReplyVar(
-                  "Chloe looks at you with a softer, genuinely appreciative gaze—\"Yeah. At least someone gets the math.\"",
+                  "Chloe looks at you stopping her straw mid-twirl—\"Yeah. At least someone gets the math.\"",
                   "Chloe nods slowly—\"That was the idea.\""
                 );
                 advanceGetToKnowYouBeat();
@@ -1236,7 +1236,7 @@ const EPISODE1_SCENES = {
               action: () => {
                 applyTone("complimentary", { chloeDirect: true, targetNpc: "chloe", memoryTag: "ep1_chloe_creative_secret", memoryText: "Praised Chloe's eye for style and creative direction." });
                 state.mem.grillBeat2Reaction = chloeReplyVar(
-                  "Chloe smiles warmly, looking down for a beat—\"You actually mean that, don't you?\"",
+                  "Chloe looks down at the table for a beat, the corner of her mouth softening—\"You actually mean that, don't you?\"",
                   "Chloe looks away slightly—\"Thanks.\""
                 );
                 advanceGetToKnowYouBeat();
@@ -1299,7 +1299,7 @@ const EPISODE1_SCENES = {
                 applyTone("complimentary", { chloeDirect: true, targetNpc: "chloe" });
                 state.mem.grillBeat3Reaction = chloeReplyVar(
                   "Chloe looks down for half a second to hide a faint flush and a smile, spinning her water glass slowly between her fingertips.",
-                  "Chloe gives a guarded, noncommittal nod, spinning her water glass slowly between her fingertips."
+                  "Chloe gives a flat nod, spinning her water glass slowly between her fingertips."
                 );
                 advanceGetToKnowYouBeat();
                 goToScene("ep1_scene4_pursue");
@@ -1334,7 +1334,7 @@ const EPISODE1_SCENES = {
               action: () => {
                 applyTone("tease", { chloeDirect: true, targetNpc: "chloe" });
                 state.mem.grillBeat4Reaction = chloeReplyVar(
-                  "Chloe smirks warmly as she pushes open the glass door, holding it a beat for you—\"You really do enjoy stirring the pot, don't you?\"",
+                  "Chloe pushes open the glass door and holds it a beat longer than she needs to— holding it a beat for you—\"You really do enjoy stirring the pot, don't you?\"",
                   "Chloe gives a dry nod as she pushes open the glass door—\"Just don't get us both stuck in the back.\""
                 );
                 advanceGetToKnowYouBeat();
@@ -1452,7 +1452,7 @@ const EPISODE1_SCENES = {
         return {
           text: [
             state.mem.helpedMaya
-              ? "She takes the stacked pages with both hands, offering a quiet, genuine smile that reaches her eyes even though her lashes are still damp. \"Thank you,\" she says softly. \"I'm Maya, by the way. I didn't realize the bottom of my tote had split until I hit the landing.\""
+              ? "She takes the stacked pages with both hands, a real smile breaking through even with her lashes still damp. even though her lashes are still damp. \"Thank you,\" she says softly. \"I'm Maya, by the way. I didn't realize the bottom of my tote had split until I hit the landing.\""
               : "Maya presses her lips together, pulling the crumpled sheets back into her bag on her own before standing up by the handrail, keeping her gaze fixed on the window.",
             "She tucks a stray lock of hair behind her ear, glancing at the course code stamped on the top sheet of your folder."
           ],
@@ -1816,7 +1816,7 @@ const EPISODE1_SCENES = {
               state.mem.scene5Reaction = [
                 "Elliot freezes mid-sentence, blinking behind his wire-rimmed glasses as the room goes dead silent.",
                 chloeReplyVar(
-                  "Professor Vance points straight toward the door—\"Save the debate for the hallway bench, now\"—while Chloe watches you go with a sharp, intrigued glint in her eyes.",
+                  "Professor Vance points straight toward the door—\"Save the debate for the hallway bench, now\"—while Chloe watches you go her phone resting dark in her palm as she watches you go.",
                   "Professor Vance points straight toward the door—\"Save the debate for the hallway bench, now\"—earning a low, impressed whistle from Malik as you step into the hall."
                 )
               ];
@@ -1875,7 +1875,7 @@ const EPISODE1_SCENES = {
         ],
         choices: [
           {
-            label: "Give Chloe a brief, unbothered nod across the steps before heading toward your dorm.",
+            label: "Give Chloe one brief nod across the steps before heading toward your dorm.",
             action: () => {
               adjustChloeMatrix(1, 2);
               applyTone("tease", { chloeDirect: true, targetNpc: "chloe" });
@@ -2029,7 +2029,7 @@ const EPISODE1_SCENES = {
           ...(isControlLowLowPet
             ? [
                 {
-                  label: "Chloe catches you in control mode with low tension and low comfort—and knows you're a Teacher's Pet.",
+                  label: "Check the hallway outside your door—someone's knocking.",
                   action: () => {
                     state.mem.chloeHomeworkDemandBeat = 1;
                     state.mem.chloeHomeworkLibraryBeat = 1;
@@ -2042,7 +2042,7 @@ const EPISODE1_SCENES = {
           ...(isPursueHighLowNoPet
             ? [
                 {
-                  label: "Chloe catches you in pursue mode with high tension and low comfort (not a Teacher's Pet)—she asks about the homework.",
+                  label: "Step into the hallway—Chloe's leaning against the wall outside.",
                   action: () => {
                     state.mem.pursueHomeworkBeat = 1;
                     state.mem.pursueLibraryBeat = 1;
@@ -2055,7 +2055,7 @@ const EPISODE1_SCENES = {
           ...(isHighHigh
             ? [
                 {
-                  label: "With high tension and high comfort between you, Chloe asks to come to your room to do the work together.",
+                  label: "Answer the light tap at your door—Chloe's standing there with her folder.",
                   action: () => {
                     state.mem.roomSessionBeat = 1;
                     state.mem.roomSessionNpc = state.mem.middayRoute === "library"
@@ -2069,7 +2069,7 @@ const EPISODE1_SCENES = {
               ]
             : []),
           {
-            label: "Head to the late-night library wing to lock down your notes before Orientation ('Flipped Lib').",
+            label: "Head down to the late-night library wing and lock in your notes before Orientation.",
             action: () => {
               state.mem.night1Ending = "flipped_lib";
               state.mastery = clamp(state.mastery + 5, 0, 100);
@@ -2108,12 +2108,12 @@ const EPISODE1_SCENES = {
       if (beat === 1) {
         return {
           text: [
-            "Before you can lock your door for the night, Chloe stops right outside your threshold, arms crossed, eyeing you with the sharp recognition of someone who watched Vance nod at your answer all afternoon.",
+            "Before you can turn the deadbolt, Chloe steps into your doorway with her arms crossed, eyeing you like she watched Vance nod at your answer all afternoon.",
             "\"Since you're already acting like Vance's favorite Teacher's Pet,\" Chloe says outright, tapping her folder against her palm, \"you can do my homework tonight. You clearly have the energy for it.\""
           ],
           choices: [
             {
-              label: "Refuse to do her homework for her.",
+              label: "\"Do your own problem set, Chloe. I'm not your secretary.\"",
               action: () => {
                 state.mem.refusedChloeHomework = true;
                 state.mem.chloeHomeworkDemandReaction = "Chloe's eyes narrow sharply—\"Oh, so you're going to play stubborn too?\"";
@@ -2122,7 +2122,7 @@ const EPISODE1_SCENES = {
               }
             },
             {
-              label: "Agree to do her homework just to keep things smooth.",
+              label: "\"Fine—leave the folder on the desk. I'll knock it out before morning.\"",
               action: () => {
                 state.mem.refusedChloeHomework = false;
                 state.mem.night1Ending = "control_did_homework";
@@ -2142,7 +2142,7 @@ const EPISODE1_SCENES = {
         ],
         choices: [
           {
-            label: "Head to the library with Chloe (4 story beats per in-scene person).",
+            label: "Grab your jacket and walk over to the library with her.",
             action: () => {
               state.mem.chloeHomeworkLibraryBeat = 1;
               state.mem.chloeLibraryTensionRaised = false;
@@ -2166,22 +2166,22 @@ const EPISODE1_SCENES = {
       if (beat === 1) {
         return {
           text: [
-            "Beat 1/4 (In-scene: Rob) — Under the library table lamps, Chloe sets her homework open while Rob leans back in the chair beside her with one arm draped over the backrest, watching you refuse to cave.",
+            "Under the library table lamps, Chloe sets her homework open while Rob leans back in the chair beside her with one arm draped over the backrest, grinning at the standoff.",
             "Rob grins at Chloe—\"See? The guy actually told you no. Thought Teacher's Pets folded on command.\""
           ],
           choices: [
             {
-              label: "Fire back at Rob with a sharp, high-tension jab that pulls Chloe's eyes straight onto you.",
+              label: "\"Funny, Rob—looks like you're the one hovering over her chair for free.\"",
               action: () => {
                 adjustChloeMatrix(0, 4);
                 state.mem.chloeLibraryTensionRaised = true;
-                state.mem.chloeLibraryBeat1Out = "Rob chuckles and leans forward, while Chloe looks up from her page with a sharp, charged spark in her eyes.";
+                state.mem.chloeLibraryBeat1Out = "Rob chuckles and leans forward, while Chloe looks up from her page with a sudden, electric spark in her eyes.";
                 state.mem.chloeHomeworkLibraryBeat = 2;
                 goToScene("ep1_control_library_4beats");
               }
             },
             {
-              label: "Give a flat, low-key reply to Rob and keep your head down over the assignment.",
+              label: "\"Just let me finish the page, Rob.\"",
               action: () => {
                 state.mem.chloeLibraryBeat1Out = "Rob shrugs and leans back, and Chloe goes back to tapping her pen without any spark between you.";
                 state.mem.chloeHomeworkLibraryBeat = 2;
@@ -2196,7 +2196,7 @@ const EPISODE1_SCENES = {
         return {
           text: [
             state.mem.chloeLibraryBeat1Out || "Rob stays leaned back by the table.",
-            "Beat 2/4 (In-scene: Rob) — Rob taps his knuckles on the oak tabletop. \"Either way, Chloe's got plans after this if the homework drags out.\""
+            "Rob taps his knuckles on the oak tabletop. \"Either way, Chloe's got plans after this if the homework drags out.\""
           ],
           choices: [
             {
@@ -2204,13 +2204,13 @@ const EPISODE1_SCENES = {
               action: () => {
                 adjustChloeMatrix(0, 4);
                 state.mem.chloeLibraryTensionRaised = true;
-                state.mem.chloeLibraryBeat2Out = "Rob raises both hands with a grin, and Chloe's gaze locks onto yours with unmistakable tension.";
+                state.mem.chloeLibraryBeat2Out = "Rob raises both hands with a grin, and Chloe's gaze locks onto yours without blinking.";
                 state.mem.chloeHomeworkLibraryBeat = 3;
                 goToScene("ep1_control_library_4beats");
               }
             },
             {
-              label: "Say nothing to Rob and underline the next line on the worksheet.",
+              label: "Keep your eyes on the worksheet and underline the next equation.",
               action: () => {
                 state.mem.chloeLibraryBeat2Out = "Rob lets out a quiet yawn and looks away, while Chloe stays distant across the table.";
                 state.mem.chloeHomeworkLibraryBeat = 3;
@@ -2225,11 +2225,11 @@ const EPISODE1_SCENES = {
         return {
           text: [
             state.mem.chloeLibraryBeat2Out || "The table stays quiet for a beat.",
-            `Beat 3/4 (In-scene: ${inScenePerson}) — Malik slides onto the edge of the nearby bench, tossing a pen lightly in one hand. \"You're taking a lot of heat just to dodge doing Chloe's work, man.\"`
+            `Malik slides onto the edge of the nearby bench, tossing a pen lightly in one hand. \"You're taking a lot of heat just to dodge doing Chloe's work, man.\"`
           ],
           choices: [
             {
-              label: "Look straight at Malik and flip the heat back onto the table with a daring smirk.",
+              label: "\"Not dodging anything, Malik. She just likes having an audience when she loses an argument.\"",
               action: () => {
                 adjustChloeMatrix(0, 5);
                 state.mem.chloeLibraryTensionRaised = true;
@@ -2239,7 +2239,7 @@ const EPISODE1_SCENES = {
               }
             },
             {
-              label: "Give Malik a dry, detached shrug and keep your tone cold.",
+              label: "\"I'm just here to finish my own set.\" Shrug it off without looking up.",
               action: () => {
                 state.mem.chloeLibraryBeat3Out = "Malik grins at Rob and shakes his head, while Chloe's posture stays stiff and unmoved.";
                 state.mem.chloeHomeworkLibraryBeat = 4;
@@ -2253,11 +2253,11 @@ const EPISODE1_SCENES = {
       return {
         text: [
           state.mem.chloeLibraryBeat3Out || "Malik tosses his pen once more.",
-          `Beat 4/4 (In-scene: ${inScenePerson}) — Malik glances between you, Rob, and Chloe as the library lights dim along the upper stacks. \"Well? Are we wrapping this up or standing around?\"`
+          `Malik glances between you, Rob, and Chloe as the library lights dim along the upper stacks. \"Well? Are we wrapping this up or standing around?\"`
         ],
         choices: [
           {
-            label: "Hold the charged tension with Chloe as the fourth beat closes.",
+            label: "Hold Chloe's stare across the table. \"We're good here. Don't wait up, Malik.\"",
             action: () => {
               adjustChloeMatrix(0, 4);
               state.mem.chloeLibraryTensionRaised = true;
@@ -2266,7 +2266,7 @@ const EPISODE1_SCENES = {
             }
           },
           {
-            label: "Keep your distance and let the beat end flat.",
+            label: "Slide your folder closed. \"Yeah, we're done here.\"",
             action: () => {
               if (!state.mem.chloeLibraryTensionRaised) {
                 state.mem.night1Ending = "left_with_rob_malik";
@@ -2290,7 +2290,7 @@ const EPISODE1_SCENES = {
     presentNPCs: ["chloe", "rob", "malik"],
     render: () => ({
       text: [
-        "Because you failed to raise the tension during the library story beats, the spark between you and Chloe never catches.",
+        "The moment never catches. Across the oak table, Chloe's expression cools back into polite indifference.",
         "Chloe zips her folder shut without looking back at you, gathers her jacket, and walks out of the library with Rob and Malik laughing right behind her."
       ],
       choices: [
@@ -2320,7 +2320,7 @@ const EPISODE1_SCENES = {
       if (beat === 1) {
         return {
           text: [
-            "Chloe catches you outside the corridor with a sharp, tension-heavy look—no Teacher's Pet badge on your record, plenty of friction between you, and almost no real comfort yet.",
+            "Chloe catches you outside the corridor with a sharp, sizing look—still plenty of edge between you, none of it softened yet.",
             "\"Have you done the homework yet?\" Chloe asks directly, leaning one shoulder against the wall."
           ],
           choices: [
@@ -2349,7 +2349,7 @@ const EPISODE1_SCENES = {
         ],
         choices: [
           {
-            label: "Sit down at the table with Chloe and Elliot (4 story beats per in-scene person).",
+            label: "Pull out a chair across from Chloe and Elliot.",
             action: () => {
               state.mem.pursueLibraryBeat = 1;
               state.mem.pursueComfortRaised = false;
@@ -2373,24 +2373,24 @@ const EPISODE1_SCENES = {
       if (beat === 1) {
         return {
           text: [
-            "Beat 1/4 (In-scene: Elliot) — Elliot's pencil moves nonstop across two separate sheets as he finishes the homework for both you and Chloe, his glasses slipping slightly forward.",
+            "Elliot's pencil moves nonstop across two separate sheets as he finishes the homework for both you and Chloe, his glasses slipping down his nose.",
             "\"I'm nearly done with section two for both sets,\" Elliot mutters without looking up."
           ],
           choices: [
             {
-              label: "Speak calmly and reassuringly so the table feels safe and comfortable around Chloe.",
+              label: "\"Take your time, Elliot. Chloe, you look wiped—rough first day?\"",
               action: () => {
                 adjustChloeMatrix(5, 0);
                 state.mem.pursueComfortRaised = true;
-                state.mem.pursueLibraryBeat1Out = "Chloe glances at you with a softer, more relaxed expression as the tension in the air eases.";
+                state.mem.pursueLibraryBeat1Out = "Chloe glances over with a softer, unguarded look, her shoulders dropping an inch.";
                 state.mem.pursueLibraryBeat = 2;
                 goToScene("ep1_pursue_library_4beats");
               }
             },
             {
-              label: "Keep things strictly stiff and transactional while Elliot writes.",
+              label: "\"Just make sure the graphs on question three match Vance's rubric, Elliot.\"",
               action: () => {
-                state.mem.pursueLibraryBeat1Out = "Elliot keeps writing silently, and Chloe stays guarded beside you.";
+                state.mem.pursueLibraryBeat1Out = "Elliot keeps writing silently, and Chloe keeps her bag parked between your chairs.";
                 state.mem.pursueLibraryBeat = 2;
                 goToScene("ep1_pursue_library_4beats");
               }
@@ -2403,23 +2403,23 @@ const EPISODE1_SCENES = {
         return {
           text: [
             state.mem.pursueLibraryBeat1Out || "Elliot writes on.",
-            "Beat 2/4 (In-scene: Elliot) — Elliot sets your completed sheet beside your elbow. \"There. Everything is formatted cleanly.\""
+            "Elliot sets your completed sheet beside your elbow. \"There. Everything is formatted cleanly.\""
           ],
           choices: [
             {
-              label: "Thank Elliot smoothly and check in warmly with Chloe.",
+              label: "\"Appreciate it, Elliot. Ready to get out of these fluorescent lights, Chloe?\"",
               action: () => {
                 adjustChloeMatrix(5, 0);
                 state.mem.pursueComfortRaised = true;
-                state.mem.pursueLibraryBeat2Out = "Chloe's shoulders drop an inch as she leans back comfortably, looking genuinely at ease.";
+                state.mem.pursueLibraryBeat2Out = "Chloe's shoulders drop an inch as she leans back comfortably, her shoulders dropping an inch as she leans back.";
                 state.mem.pursueLibraryBeat = 3;
                 goToScene("ep1_pursue_library_4beats");
               }
             },
             {
-              label: "Take the sheet without a word and stay distant.",
+              label: "Slide the sheet into your folder without looking up.",
               action: () => {
-                state.mem.pursueLibraryBeat2Out = "Elliot adjusts his glasses, and Chloe remains stiff and guarded.";
+                state.mem.pursueLibraryBeat2Out = "Elliot adjusts his glasses, and Chloe keeps her eyes on the far wall.";
                 state.mem.pursueLibraryBeat = 3;
                 goToScene("ep1_pursue_library_4beats");
               }
@@ -2432,23 +2432,23 @@ const EPISODE1_SCENES = {
         return {
           text: [
             state.mem.pursueLibraryBeat2Out || "The homework sheets sit stacked on the table.",
-            `Beat 3/4 (In-scene: ${inScenePerson}) — Chloe slides her finished sheet into her folder and looks over at you. \"It's getting late out here.\"`
+            `Chloe slides her finished sheet into her folder and looks over at you. \"It's getting late out here.\"`
           ],
           choices: [
             {
-              label: "Offer an easy, comforting smile and ask if she wants to head back to her dorm together.",
+              label: "\"Come on—I'll walk you back to your dorm.\"",
               action: () => {
                 adjustChloeMatrix(5, 0);
                 state.mem.pursueComfortRaised = true;
-                state.mem.pursueLibraryBeat3Out = "Chloe gives you a warm, unguarded look—the comfort between you clearly rising.";
+                state.mem.pursueLibraryBeat3Out = "Chloe gives you a warm, unguarded smile, tucking her hair behind her ear.";
                 state.mem.pursueLibraryBeat = 4;
                 goToScene("ep1_pursue_library_4beats");
               }
             },
             {
-              label: "Keep your expression guarded and say nothing extra.",
+              label: "\"Yeah. Library closes in ten anyway.\"",
               action: () => {
-                state.mem.pursueLibraryBeat3Out = "Chloe nods slowly, her expression remaining guarded.";
+                state.mem.pursueLibraryBeat3Out = "Chloe nods once, zipping her binder shut.";
                 state.mem.pursueLibraryBeat = 4;
                 goToScene("ep1_pursue_library_4beats");
               }
@@ -2460,11 +2460,11 @@ const EPISODE1_SCENES = {
       return {
         text: [
           state.mem.pursueLibraryBeat3Out || "Chloe packs up her bag.",
-          `Beat 4/4 (In-scene: ${inScenePerson}) — Elliot stands up with his books tucked under his arm as the table clears.`
+          `Elliot stands up with his books tucked under his arm as the table clears.`
         ],
         choices: [
           {
-            label: "Finish raising comfort and walk with Chloe to her dorm.",
+            label: "Walk beside Chloe down the stairs—just the two of you.",
             action: () => {
               adjustChloeMatrix(4, 0);
               state.mem.pursueComfortRaised = true;
@@ -2474,7 +2474,7 @@ const EPISODE1_SCENES = {
             }
           },
           {
-            label: "Leave without raising comfort—escorting Chloe back to her dorm with Elliot and leaving you and Elliot standing together at the door.",
+            label: "Step out into the night air with both Chloe and Elliot.",
             action: () => {
               if (!state.mem.pursueComfortRaised) {
                 state.mem.night1Ending = "escort_chloe_with_elliot";
@@ -2498,12 +2498,12 @@ const EPISODE1_SCENES = {
     presentNPCs: ["chloe"],
     render: () => ({
       text: [
-        "With your comfort raised across the four library beats, Chloe goes with you back to her dorm and closes the door behind you.",
-        "Inside the dimly lit room, the mood turns intimate and tender—triggering a romantic SFW sex scene between you and Chloe as quiet warmth and closeness take over the night."
+        "At her dorm, Chloe doesn't pause at the threshold—she pulls you inside with her and clicks the door shut.",
+        "Inside the dimly lit room, the campus armor drops completely—warm hands tangling at your collar, quiet breaths in the dark until morning light creeps across the blinds."
       ],
       choices: [
         {
-          label: "Let the night settle after the romantic SFW scene.",
+          label: "Check your phone as morning light filters in.",
           action: () => goToScene("ep1_vip_mixer_invite")
         }
       ]
@@ -2517,7 +2517,7 @@ const EPISODE1_SCENES = {
     presentNPCs: ["chloe", "elliot"],
     render: () => ({
       text: [
-        "Because you failed to raise comfort during the library beats, Chloe leaves with you and Elliot escorting her back to her dorm.",
+        "Neither of you closes the distance on the walk back. You and Elliot walk Chloe all the way to her dorm entrance together.",
         "She steps inside and closes her door, leaving you and Elliot standing together right outside at the door."
       ],
       choices: [
@@ -2545,12 +2545,12 @@ const EPISODE1_SCENES = {
     presentNPCs: ["chloe"],
     render: () => ({
       text: [
-        "With both tension and comfort high between you, Chloe lingers by your doorway holding her homework sheets with a steady, close look.",
+        "Chloe lingers by your doorway holding her homework sheets, close enough that you can smell vanilla and rain on her jacket.",
         "\"Can I come into your room so we can do the work together?\" she asks."
       ],
       choices: [
         {
-          label: "Accept—let Chloe into your room to do the work together (6 story beats per in-scene person).",
+          label: "\"Yeah, come in. Set your bag by the desk.\"",
           action: () => {
             state.mem.roomSessionBeat = 1;
             goToScene("ep1_room_together_6beats");
@@ -2578,12 +2578,12 @@ const EPISODE1_SCENES = {
       const personLabel = person === "elliot" ? "Elliot" : person === "maya" ? "Maya" : "Malik";
 
       const prompts = [
-        `Beat 1/6 (In-scene: ${personLabel}) — Chloe sets her homework down on your desk while ${personLabel} steps past the hall outside your door.`,
-        `Beat 2/6 (In-scene: ${personLabel}) — You and Chloe go over the first problem together as ${personLabel}'s voice fades down the hall.`,
-        `Beat 3/6 (In-scene: ${personLabel}) — Chloe leans closer beside your desk chair, the homework half-forgotten as ${personLabel} heads toward the stairwell.`,
-        `Beat 4/6 (In-scene: ${personLabel}) — The hallway outside goes quiet while Chloe's hand rests near yours beside the notebook.`,
-        `Beat 5/6 (In-scene: ${personLabel}) — Chloe looks up into your eyes with high tension and deep comfort between you as the room grows still.`,
-        `Beat 6/6 (In-scene: ${personLabel}) — The final moment in your room arrives as Chloe turns fully toward you.`
+        `Chloe sets her homework down on your desk while ${personLabel}'s footsteps echo past the hall outside your door.`,
+        `You and Chloe go over the first problem together as ${personLabel}'s voice fades down the hall.`,
+        `Chloe leans closer beside your desk chair, the homework half-forgotten as ${personLabel} heads toward the stairwell.`,
+        `The hallway outside goes quiet while Chloe's hand rests near yours beside the notebook.`,
+        `Chloe looks up into your eyes as the room grows completely still, her fingers brushing the edge of your sleeve.`,
+        `The homework sits untouched on the desk as Chloe turns fully toward you.`
       ];
 
       return {
@@ -2592,7 +2592,7 @@ const EPISODE1_SCENES = {
           beat < 6
             ? [
                 {
-                  label: `Continue beat ${beat} of 6 with ${personLabel} in the scene.`,
+                  label: beat === 1 ? "Pull up a second chair beside the desk." : beat === 2 ? "Lean over to point out the next line." : beat === 3 ? "Let the textbook stay closed for a second." : beat === 4 ? "Let your fingers brush hers by the notebook." : "Hold her gaze without looking away.",
                   action: () => {
                     state.mem.roomSessionBeat = beat + 1;
                     goToScene("ep1_room_together_6beats");
@@ -2601,7 +2601,7 @@ const EPISODE1_SCENES = {
               ]
             : [
                 {
-                  label: "Run the High Aura check with Chloe.",
+                  label: "Close the last inch between you.",
                   action: () => {
                     const passedHighAura = state.aura >= 55;
                     if (passedHighAura) {
@@ -2619,16 +2619,16 @@ const EPISODE1_SCENES = {
   ep1_room_high_aura_pass: {
     id: "ep1_room_high_aura_pass",
     chapter: "CHAPTER I · END OF EPISODE I",
-    title: "High Aura Check Passed",
+    title: "Behind Closed Doors",
     presentNPCs: ["chloe"],
     render: () => ({
       text: [
-        "Your High Aura check passes—Chloe doesn't hesitate for a second. She initiates a romantic SFW sex scene with you in your room, pulling you close with unmistakable chemistry.",
+        "Chloe doesn't hesitate for a second—she catches the front of your shirt, pulls you down onto the bed, and locks out the rest of campus until the room goes quiet and warm.",
         "Right after, Chloe looks straight into your eyes and asks you to be her boyfriend."
       ],
       choices: [
         {
-          label: "Accept—agree to be Chloe's boyfriend.",
+          label: "\"Yeah. I'm yours, Chloe.\"",
           action: () => {
             state.mem.isChloeBoyfriend = true;
             state.mem.night1Ending = "chloe_boyfriend_accepted";
@@ -2638,7 +2638,7 @@ const EPISODE1_SCENES = {
           }
         },
         {
-          label: "Refuse—turn down being her boyfriend right now.",
+          label: "\"Let's not put a label on it after two days.\"",
           action: () => {
             state.mem.isChloeBoyfriend = false;
             state.mem.night1Ending = "chloe_boyfriend_refused";
@@ -2654,15 +2654,15 @@ const EPISODE1_SCENES = {
   ep1_room_high_aura_fail: {
     id: "ep1_room_high_aura_fail",
     chapter: "CHAPTER I · END OF EPISODE I",
-    title: "High Aura Check Failed",
+    title: "Quiet Night",
     presentNPCs: ["chloe"],
     render: () => ({
       text: [
-        "Your High Aura check fails—the moment doesn't tip into a sex scene, leaving the room quiet with lingering warmth between you and Chloe."
+        "The air stays soft rather than reckless—neither of you pushing further, just lingering warmth in the quiet room."
       ],
       choices: [
         {
-          label: "Initiate a romantic no-SFW scene where you and Chloe cuddle in bed.",
+          label: "Pull the blanket up and let her curl against your shoulder until morning.",
           action: () => {
             state.mem.night1Ending = "cuddle_in_bed";
             adjustChloeMatrix(3, 1);
@@ -2685,16 +2685,23 @@ const EPISODE1_SCENES = {
     presentNPCs: [],
     render: () => {
       const highAuraInvite = state.aura >= 55;
+      if (highAuraInvite && !state.mem.ep1VipSignalResolved) {
+        state.mem.ep1VipSignalResolved = true;
+        state.mem.anonVipInvite = true;
+        state.mem.hasVIPMixerTicket = true;
+        state.mem.vipMixerInvite = true;
+        recordChoiceMemory("ep1_anon_vip_invite", "ally", "Received an anonymous VIP Mixer invite code on Night One.");
+      }
       return {
         text: [
-          "As Night One comes to a close, a single anonymous message lights up your phone screen with no sender ID.",
+          "Just before midnight, your phone screen wakes on the nightstand—no caller ID, no contact name, just a single encrypted campus relay.",
           highAuraInvite
-            ? "Your high aura passes the VIP threshold—the anonymous message drops a private access code and personal invite to the VIP Mixer Party."
-            : "Your aura isn't high enough to clear the VIP threshold—the anonymous message leaves you off the VIP Mixer Party invite list."
+            ? "\"Heard you made an impression today. Friday night, top-floor Union lounge. Show this code at the velvet rope—don't bring anyone who wasn't asked.\""
+            : "It's only a generic fresher orientation reminder from the housing list. Whatever private parties are circulating on campus tonight, your number isn't on the thread."
         ],
         choices: [
           {
-            label: "Continue to Episode Two: Mandatory Fresher Orientation →",
+            label: "Lock your phone and turn in for Orientation morning →",
             action: () => {
               state.episode = 2;
               goToScene("ep2_orientation");

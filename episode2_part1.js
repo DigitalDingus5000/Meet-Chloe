@@ -47,23 +47,23 @@ const EPISODE2_PART1_SCENES = {
       const night1Note =
         state.mem.night1Ending === "chloe_boyfriend_accepted"
           ? chloeStateLine(
-              `Chloe catches your eye near the third row of folding chairs as your girlfriend, adjusting the collar of her cropped blazer with a warm, unmistakable smile before Maya leans over to whisper something in her ear. ${vipNote}`,
-              `Chloe catches your eye near the third row of folding chairs as your girlfriend—her gaze sharp and expectant as she waits to see how you play the room—before Maya leans over to whisper something in her ear. ${vipNote}`
+              `Chloe catches your eye near the third row of folding chairs as your girlfriend, adjusting the collar of her cropped blazer letting her bag slide off the chair beside her before Maya leans over to whisper something in her ear. ${vipNote}`,
+              `Chloe catches your eye near the third row of folding chairs as your girlfriend—her chin resting on her knuckles as she waits to see how you play the room—before Maya leans over to whisper something in her ear. ${vipNote}`
             )
           : state.mem.night1Ending === "chloe_boyfriend_refused"
             ? chloeStateLine(
-                `Chloe catches your eye near the third row of folding chairs—still charged and intrigued after turning down her boyfriend offer last night—before Maya leans over to whisper something in her ear. ${vipNote}`,
-                `Chloe catches your eye near the third row of folding chairs—jaw set, coolly assessing you after you turned down her boyfriend offer last night—before Maya leans over to whisper something in her ear. ${vipNote}`
+                `Chloe catches your eye near the third row of folding chairs—her phone face-down on her knee after last night—before Maya leans over to whisper something in her ear. ${vipNote}`,
+                `Chloe catches your eye near the third row of folding chairs—thumb scrolling steadily past your row after last night—before Maya leans over to whisper something in her ear. ${vipNote}`
               )
             : state.mem.night1Ending === "chloe_dorm_sfw" || state.mem.night1Ending === "cuddle_in_bed" || state.mem.night1Ending === "chloe_stay"
               ? chloeStateLine(
                   `Chloe catches your eye near the third row of folding chairs, adjusting the collar of her cropped blazer with a faint, knowing half-smile before looking away when Maya leans over to whisper something in her ear. ${vipNote}`,
-                  `Chloe catches your eye near the third row of folding chairs, lifting her chin with a guarded, calculating glance before looking away when Maya leans over to whisper something in her ear. ${vipNote}`
+                  `Chloe catches your eye near the third row of folding chairs, keeping her bag on the empty chair beside her before looking away when Maya leans over to whisper something in her ear. ${vipNote}`
                 )
               : state.mem.night1Ending === "escort_chloe_with_elliot"
                 ? chloeStateLine(
-                    `Chloe sits near the third row of folding chairs beside Maya, glancing your way with lingering curiosity while Elliot shoots you a tight, calculating look from down the aisle after last night's dorm-door escort. ${vipNote}`,
-                    `Chloe sits near the third row of folding chairs beside Maya, keeping her posture cool and unreadable while Elliot shoots you a tight, calculating look from down the aisle after last night's dorm-door escort. ${vipNote}`
+                    `Chloe sits near the third row of folding chairs beside Maya, glancing your way her phone resting dark in her lap while Elliot shoots you a tight look over the rim of his glasses after last night's dorm-door escort. ${vipNote}`,
+                    `Chloe sits near the third row of folding chairs beside Maya, eyes fixed straight ahead on the podium while Elliot shoots you a tight, calculating look from down the aisle after last night's dorm-door escort. ${vipNote}`
                   )
                 : state.mem.night1Ending === "left_with_rob_malik"
                   ? chloeStateLine(
@@ -116,7 +116,7 @@ const EPISODE2_PART1_SCENES = {
                   state.mem.coordinatedOrientation = false;
                   state.mem.orientSeatTransition = chloeStateLine(
                     "You angle down the side aisle for a clear view of the floor as Tanya hands the microphone over, noticing Chloe subtly adjusting her posture as you pass.",
-                    "You angle down the side aisle for a clear view of the floor as Tanya hands the microphone over, feeling Chloe's measured eyes track your movement down the hall."
+                    "You angle down the side aisle for a clear view of the floor as Tanya hands the microphone over, catching Chloe's eyes tracking your movement down the hall."
                   );
                   goToScene("ep2_dean_speech");
                 }
@@ -167,8 +167,8 @@ const EPISODE2_PART1_SCENES = {
           ? [
               "You direct the late-arriving rows into place with two crisp gestures, step behind the brass podium, and wait one full second until the low murmur in the auditorium drops dead silent.",
               chloeStateLine(
-                "You don't read off the laminated cue card. You deliver ninety seconds of dry, grounded candor about surviving the first week without losing your head—drawing a sharp laugh from Malik in the back, an approving nod from Tanya beside the curtain, and a slow, intrigued smirk from Chloe in row three.",
-                "You don't read off the laminated cue card. You deliver ninety seconds of dry, grounded candor about surviving the first week without losing your head—drawing a sharp laugh from Malik in the back, an approving nod from Tanya beside the curtain, and a measured, impressed look from Chloe in row three as she tilts her head."
+                "You don't read off the laminated cue card. You deliver ninety seconds of dry, grounded candor about surviving the first week without losing your head—drawing a sharp laugh from Malik in the back, while Tanya stops writing beside the curtain and Chloe's mouth quirks up in row three.",
+                "You don't read off the laminated cue card. You deliver ninety seconds of dry, grounded candor about surviving the first week without losing your head—drawing a sharp laugh from Malik in the back, while Tanya stops writing beside the curtain and Chloe tilts her head in row three."
               ),
               "When you step down from the stage, half the room is already looking to see which row you'll claim."
             ]
@@ -248,7 +248,7 @@ const EPISODE2_PART1_SCENES = {
           action: () => {
             state.mem.orientArcIntro = chloeStateLine(
               "Keeping your footsteps quiet against the floorboards, you slip into the open seat beside Chloe and Maya in row three just as Chloe looks over with a faint smirk.",
-              "Keeping your footsteps quiet against the floorboards, you slip into the open seat beside Chloe and Maya in row three, meeting Chloe's steady, calculating look."
+              "Keeping your footsteps quiet against the floorboards, you slip into the open seat beside Chloe and Maya in row three, catching Chloe's eyes before she looks back at the stage."
             );
             startGetToKnowYouArc("ep2_orient_chloe_maya", "chloe", "ep2_get_active", 5);
             goToScene("ep2_orient_arc_chloe_maya");
@@ -259,7 +259,7 @@ const EPISODE2_PART1_SCENES = {
           action: () => {
             state.mem.orientArcIntro = chloeStateLine(
               "You duck under the Dean's line of sight and take the empty chair right beside Brandy and Mandy near the center aisle, catching Chloe's brief sideways glance from row three.",
-              "You duck under the Dean's line of sight and take the empty chair right beside Brandy and Mandy near the center aisle while Chloe keeps her eyes fixed coolly ahead."
+              "You duck under the Dean's line of sight and take the empty chair right beside Brandy and Mandy near the center aisle while Chloe keeps her eyes on the stage."
             );
             startGetToKnowYouArc("ep2_orient_twins", "brandy", "ep2_get_active", 5);
             goToScene("ep2_orient_arc_twins");
@@ -326,8 +326,8 @@ const EPISODE2_PART1_SCENES = {
               action: () => {
                 applyTone("tease", { chloeDirect: true, targetNpc: "chloe" });
                 state.mem.lastBeatReaction = chloeStateLine(
-                  "Chloe's lips quirk upward into a playful smirk as she leans back in her folding chair. \"Careful—now you know too much.\"",
-                  "Chloe's eyes narrow slightly before a dry, guarded half-smile touches the corner of her mouth. \"Keep that between us.\""
+                  "Chloe's lips quirk upward up at one corner as she leans back in her folding chair. \"Careful—now you know too much.\"",
+                  "Chloe's eyes narrow slightly before she ticks the corner of her notebook with her pen. \"Keep that between us.\""
                 );
                 advanceGetToKnowYouBeat();
                 goToScene("ep2_orient_arc_chloe_maya");
@@ -339,7 +339,7 @@ const EPISODE2_PART1_SCENES = {
                 applyTone("factual", { chloeDirect: true, targetNpc: "chloe" });
                 state.mem.lastBeatReaction = chloeStateLine(
                   "Chloe nods lightly, seeming pleased you didn't make a big scene out of it.",
-                  "Chloe gives a brisk, measured nod, appreciating the straightforward, low-key answer."
+                  "Chloe gives one brisk nod and turns back toward the podium."
                 );
                 advanceGetToKnowYouBeat();
                 goToScene("ep2_orient_arc_chloe_maya");
@@ -350,7 +350,7 @@ const EPISODE2_PART1_SCENES = {
               action: () => {
                 applyTone("bully", { chloeDirect: true, targetNpc: "chloe" });
                 state.mem.lastBeatReaction = chloeStateLine(
-                  "Chloe's playful warmth cools a notch, though she refuses to look rattled in front of Maya. \"Bold talk for someone who picked my row.\"",
+                  "Chloe's thumb goes back to her screen without missing a beat. \"Bold talk for someone who picked my row.\"",
                   "Chloe's chin lifts sharply, her gaze going icy as she turns back toward the stage. \"Watch your tone.\""
                 );
                 advanceGetToKnowYouBeat();
@@ -390,7 +390,7 @@ const EPISODE2_PART1_SCENES = {
                 state.rep.maya += 3;
                 applyTone("complimentary", { chloeDirect: true, targetNpc: "maya" });
                 state.mem.lastBeatReaction = chloeStateLine(
-                  "Maya looks genuinely touched, and Chloe's posture softens just a fraction beside her. \"See? Even the new arrival gets it.\"",
+                  "Maya lets out a quiet breath, and Chloe's bag slides an inch closer to her own feet. \"See? Even the new arrival gets it.\"",
                   "Maya nods gratefully, while Chloe studies your face as if checking whether you mean every word. \"True enough.\""
                 );
                 advanceGetToKnowYouBeat();
@@ -408,7 +408,7 @@ const EPISODE2_PART1_SCENES = {
             "Up on stage, Tanya steps back to the mic and announces that the mandatory 'Get Active' outdoor athletic session starts in ten minutes on the south turf.",
             chloeStateLine(
               "Chloe groans softly, glancing down at her heeled ankle boots before shooting you a sideways look. \"Tell me we're not actually running laps in this outfit.\"",
-              "Chloe's brow creases slightly as she glances down at her heeled ankle boots, keeping her voice composed. \"Nobody mentioned outdoor sprints on the Orientation sheet.\""
+              "Chloe's brow creases slightly as she glances down at her heeled ankle boots, not looking up from the toe of her boot. \"Nobody mentioned outdoor sprints on the Orientation sheet.\""
             )
           ].filter(Boolean),
           choices: [
@@ -446,7 +446,7 @@ const EPISODE2_PART1_SCENES = {
             state.mem.lastBeatReaction,
             "Maya already has spare canvas sneakers tucked inside her tote bag—she pulls them out quietly and offers Chloe a knowing look. \"I packed your flats in the side pocket because I knew you'd wear the boots.\"",
             chloeStateLine(
-              "Chloe's guarded expression melts into genuine gratitude as she takes the sneakers. \"Literal lifesaver.\"",
+              "Chloe stops mid-frown and takes the sneakers with both hands. \"Literal lifesaver.\"",
               "Chloe takes the sneakers with a brief, controlled nod of thanks, slipping them into her bag before anyone nearby notices. \"Good call, Maya.\""
             )
           ].filter(Boolean),
@@ -457,7 +457,7 @@ const EPISODE2_PART1_SCENES = {
                 state.rep.maya += 2;
                 applyTone("complimentary", { chloeDirect: true, targetNpc: "maya" });
                 state.mem.lastBeatReaction = chloeStateLine(
-                  "Maya laughs quietly while Chloe shoots you a playful grin as the auditorium rows start standing up around you.",
+                  "Maya laughs quietly while Chloe tucks her heels under the chair as the auditorium rows start standing up around you.",
                   "Maya smiles softly while Chloe slings her bag over one shoulder with practiced poise and gives you a brief nod."
                 );
                 advanceGetToKnowYouBeat();
@@ -494,7 +494,7 @@ const EPISODE2_PART1_SCENES = {
             action: () => {
               state.mem.getActiveEntryContext = chloeStateLine(
                 "You step onto the sun-drenched south turf alongside Chloe and Maya, following the main crowd from row three as Chloe finishes lacing her canvas sneakers.",
-                "You step onto the sun-drenched south turf alongside Chloe and Maya, following the main crowd from row three with Chloe already composed and ready."
+                "You step onto the sun-drenched south turf alongside Chloe and Maya, following the main crowd from row three with Chloe already lacing the spare sneakers."
               );
               advanceGetToKnowYouBeat();
               goToScene("ep2_get_active");
@@ -594,7 +594,7 @@ const EPISODE2_PART1_SCENES = {
               action: () => {
                 state.rep.mandy += 3;
                 applyTone("factual", { targetNpc: "mandy" });
-                state.mem.lastBeatReaction = "Mandy blinks in genuine surprise before breaking into an approving grin. \"Not bad at all.\"";
+                state.mem.lastBeatReaction = "Mandy blinks once, then taps her silver rings against her knee with a grin. \"Not bad at all.\"";
                 advanceGetToKnowYouBeat();
                 goToScene("ep2_orient_arc_twins");
               }
@@ -758,7 +758,7 @@ const EPISODE2_PART1_SCENES = {
               action: () => {
                 state.rep.laura += 3;
                 applyTone("bully", { targetNpc: "laura" });
-                state.mem.lastBeatReaction = "Laura gives a tiny, grudging nod, unbothered by the pushback.";
+                state.mem.lastBeatReaction = "Laura gives one tiny nod and turns a page without looking up.";
                 advanceGetToKnowYouBeat();
                 goToScene("ep2_orient_arc_laura");
               }
@@ -985,7 +985,7 @@ const EPISODE2_PART1_SCENES = {
             adjustChloeMatrix(1, 3);
             applyTone("tease", { chloeDirect: true, targetNpc: "max", memoryTag: "ep2_outpaced_max", memoryText: "Matched Max's conditioning pace effortlessly on the south turf." });
             state.mem.hideSeekIntro = chloeStateLine(
-              "You match Max stride-for-stride through the conditioning sprints without breaking a sweat; Max laughs in genuine surprise while Chloe watches with a slow, impressed smirk.",
+              "You match Max stride-for-stride through the conditioning sprints without breaking a sweat; Max lets out a loud laugh while Chloe watches with a slow, impressed smirk.",
               "You match Max stride-for-stride through the conditioning sprints without breaking a sweat; Max blinks in surprise while Chloe raises one approving eyebrow from the sideline."
             );
             goToScene("ep2_hide_and_seek");
@@ -1128,8 +1128,8 @@ const EPISODE2_PART1_SCENES = {
     render: () => {
       const wonSeekNote = state.mem.wonHideAndSeek
         ? chloeStateLine(
-            "Chloe still wears a faint, playful smirk from your Hide & Seek sweep as the cohort settles into the Student Union hall.",
-            "Chloe still carries a cool, measured glint in her eye from your Hide & Seek sweep as the cohort settles into the Student Union hall."
+            "Chloe slides her phone into her pocket as you step in as the cohort settles into the Student Union hall.",
+            "Chloe keeps one hand on her bag strap as you step in as the cohort settles into the Student Union hall."
           )
         : "The cohort files into the Student Union hall still catching their breath from the turf.";
 
@@ -1142,7 +1142,7 @@ const EPISODE2_PART1_SCENES = {
         ],
         choices: [
           {
-            label: "Deliver a sharp, practical breakdown of fresher transit & study-space bottlenecks—testing your Mastery in front of Tanya.",
+            label: "\"Shuttle loop 3 backs up every morning at 8:40 because Block B and the library share one drop-off. Stagger the stops by six minutes and open the annex rooms early.\"",
             action: () => {
               if (state.mastery >= 54) {
                 state.mem.passedJobCheck = true;
@@ -1156,7 +1156,7 @@ const EPISODE2_PART1_SCENES = {
                   extraWitnesses: ["nate", "chloe", "elliot"]
                 });
                 state.mem.councilTransitionNote = chloeStateLine(
-                  "Tanya pauses her pen, gives you a crisp, approving nod, and gestures for you to step up to the front table while Elliot stares tight-lipped from row two and Chloe watches with a sudden, intrigued grin.",
+                  "Tanya pauses her pen, gives you a crisp, approving nod, and gestures for you to step up to the front table while Elliot stares tight-lipped from row two and Chloe's pen stops moving across her notepad.",
                   "Tanya pauses her pen, gives you a crisp, approving nod, and gestures for you to step up to the front table while Elliot stares tight-lipped from row two and Chloe tracks your move with cool respect."
                 );
                 goToScene("ep2_council_role_offer");
@@ -1165,7 +1165,7 @@ const EPISODE2_PART1_SCENES = {
                 state.rep.tanya -= 2;
                 applyTone("factual", { targetNpc: "tanya" });
                 state.mem.councilTransitionNote = chloeStateLine(
-                  "Tanya listens without interrupting, then shakes her head once. \"Good observation, incomplete mastery of the numbers. Come back when you've sharpened up.\" Chloe offers a sympathetic, teasing half-shrug from across the aisle as Tanya moves on.",
+                  "Tanya listens without interrupting, then shakes her head once. \"Good observation, sloppy numbers. Come back when you've actually checked the schedule.\" Chloe lifts one shoulder from across the aisle as Tanya moves on.",
                   "Tanya listens without interrupting, then shakes her head once. \"Good observation, incomplete mastery of the numbers. Come back when you've sharpened up.\" Chloe's expression stays cool and unreadable as Tanya moves on."
                 );
                 goToScene("ep2_council_acknowledgement_router");
@@ -1173,7 +1173,7 @@ const EPISODE2_PART1_SCENES = {
             }
           },
           {
-            label: "Call Nate's bluff on the VIP wristbands with dry wit—testing your Control against his ego.",
+            label: "\"Funny, Nate—if the inner circle's that exclusive, why are you waving wristbands at an open assembly?\"",
             action: () => {
               if (state.control >= 56 && state.aura >= 56) {
                 state.rep.nate += 3;
@@ -1193,7 +1193,7 @@ const EPISODE2_PART1_SCENES = {
                 applyTone("tease", { targetNpc: "nate" });
                 state.mem.councilTransitionNote = chloeStateLine(
                   "Nate smirks coldly, keeping the wristbands locked under his palm. \"Nice try, fresher. Earn your seat first.\" Across the aisle, Brandy winces slightly while Chloe shoots you a wry, teasing look.",
-                  "Nate smirks coldly, keeping the wristbands locked under his palm. \"Nice try, fresher. Earn your seat first.\" Across the aisle, Brandy winces slightly while Chloe tilts her head coolly at the overreach."
+                  "Nate smirks coldly, keeping the wristbands locked under his palm. \"Nice try, fresher. Earn your seat first.\" Across the aisle, Brandy winces slightly while Chloe looks back down at her nails."
                 );
               }
               goToScene("ep2_council_acknowledgement_router");
@@ -1238,7 +1238,7 @@ const EPISODE2_PART1_SCENES = {
     render: () => ({
       text: [
         state.mem.councilTransitionNote || "Tanya gestures you forward to the front table in full view of the cohort.",
-        "\"That's the exact operational Mastery we've been missing,\" Tanya says cleanly, setting two portfolio folders on the edge of the podium while Nate leans back with his jaw tightening slightly. \"Take your pick before the assembly breaks: Senior Fresher Liaison—handling cohort logistics and direct budget sign-off—or Academic & Policy Coordinator alongside the upperclassmen.\""
+        "\"That's the exact operational discipline we've been missing,\" Tanya says cleanly, setting two portfolio folders on the edge of the podium while Nate leans back with his jaw tightening slightly. \"Take your pick before the assembly breaks: Senior Fresher Liaison—handling cohort logistics and direct budget sign-off—or Academic & Policy Coordinator alongside the upperclassmen.\""
       ],
       choices: [
         {
@@ -1250,8 +1250,8 @@ const EPISODE2_PART1_SCENES = {
             state.rep.tanya += 4;
             state.rep.nate -= 2;
             state.mem.councilRoleOutcome = chloeStateLine(
-              "You sign onto the Senior Fresher Liaison roster on the spot; Tanya stamps your pass with brisk approval while Nate eyes the new competition and Chloe flashes you an impressed, playful grin from row two.",
-              "You sign onto the Senior Fresher Liaison roster on the spot; Tanya stamps your pass with brisk approval while Nate eyes the new competition and Chloe regards your new leverage with a cool, calculating smile."
+              "You sign onto the Senior Fresher Liaison roster on the spot; Tanya stamps your pass with brisk approval while Nate eyes the new competition and Chloe's mouth quirks up a fraction from row two.",
+              "You sign onto the Senior Fresher Liaison roster on the spot; Tanya stamps your pass with brisk approval while Nate eyes the new competition and Chloe ticks her pen once against her clipboard."
             );
             goToScene("ep2_council_acknowledgement_router");
           }
@@ -1360,14 +1360,14 @@ const EPISODE2_PART1_SCENES = {
         text: [
           "\"One last thing before we break into floor groups,\" Tanya says, her voice carrying effortlessly across the Student Union hall. \"Most freshers spend week one waiting to be told where to stand. Earlier this morning, someone stepped up, organized three hundred people without flinching, and delivered the sharpest opening address this hall has heard in years.\"",
           chloeStateLine(
-            "Tanya holds your gaze directly—her usual guarded, strictly-business composure warming into unmistakable, magnetic respect as she offers a slow, approving smile that makes Nate shift uncomfortably beside the podium and Chloe's eyebrows lift with a sudden flash of competitive intrigue in row two.",
+            "Tanya holds your gaze directly—she stops writing completely, lets a two-second pause stand, and sets her pen down on the clipboard that makes Nate shift uncomfortably beside the podium and Chloe's eyebrows lift with a sudden flash of competitive intrigue in row two.",
             "Tanya holds your gaze directly—her usual guarded, strictly-business composure warming into unmistakable, magnetic respect as she offers a slow, approving smile that makes Nate shift uncomfortably beside the podium and Chloe's eyes narrow slightly in cool, possessive assessment from row two."
           ),
           "\"That's the standard on this campus,\" Tanya adds smoothly, her eyes lingering on you a beat longer than protocol requires."
         ],
         choices: [
           {
-            label: "Acknowledge Tanya with a composed nod as the room breaks into the open council circle.",
+            label: "Give Tanya one short nod as the room breaks into the open council circle.",
             action: () => {
               state.mem.lastBeatReaction = "Tanya's warm, approving gaze stays locked on you as she steps down from the podium into the floor circle.";
               startGetToKnowYouArc("ep2_council_4beat", "tanya", "ep2_council_vip_router", 4);
@@ -1396,7 +1396,7 @@ const EPISODE2_PART1_SCENES = {
           text: [
             state.mem.lastBeatReaction,
             state.mem.tanyaAcknowledged
-              ? "Tanya steps over to your side of the hall first, resting her clipboard against one hip with an unmistakable spark of interest. \"You move like someone who's already three steps ahead of the schedule,\" she says smoothly."
+              ? "Tanya steps over to your side of the hall first, resting her clipboard against one hip setting her pen into the clipboard clip. \"You move like someone who's already three steps ahead of the schedule,\" she says smoothly."
               : "Tanya walks past the front row with her clipboard held steady, sizing up the cohort while Nate holds court by the refreshment table. \"First impressions tell me everything I need to know about who lasts past midterms,\" Tanya remarks as she passes your circle."
           ].filter(Boolean),
           choices: [
@@ -1416,7 +1416,7 @@ const EPISODE2_PART1_SCENES = {
                 state.rep.tanya += 3;
                 state.rep.nate -= 2;
                 applyTone("tease", { targetNpc: "tanya" });
-                state.mem.lastBeatReaction = "Tanya lets out a low, genuine laugh, glancing sideways toward Nate before looking back at you.";
+                state.mem.lastBeatReaction = "Tanya lets out one short, real laugh, glancing sideways toward Nate before looking back at you.";
                 advanceGetToKnowYouBeat();
                 goToScene("ep2_council_4beat_arc");
               }
@@ -1474,7 +1474,7 @@ const EPISODE2_PART1_SCENES = {
                 adjustChloeMatrix(1, 2);
                 state.rep.maya += 2;
                 state.mem.lastBeatReaction = chloeStateLine(
-                  "Chloe flashes you a quick, playful smirk before Tanya steps back toward the front podium to dismiss the hall.",
+                  "Chloe catches your eye once before Tanya steps back toward the front podium to dismiss the hall.",
                   "Chloe gives you a slow, approving nod before Tanya steps back toward the front podium to dismiss the hall."
                 );
                 advanceGetToKnowYouBeat();
@@ -1734,7 +1734,7 @@ const EPISODE2_PART1_SCENES = {
                 applyTone("tease", { chloeDirect: true, targetNpc: "chloe" });
                 state.mem.lastBeatReaction = chloeStateLine(
                   "Chloe gasps dramatically, pressing a hand to her chest before breaking into a grin. \"Excuse you—this is pure authenticity.\"",
-                  "Chloe's eyes narrow half a millimeter, intrigued that you called her bluff right in front of Maya. \"Bold claim.\""
+                  "Chloe's eyes narrow half a millimeter, her straw stopping mid-air. \"Bold claim.\""
                 );
                 advanceGetToKnowYouBeat();
                 goToScene("ep2_lunch_arc_chloe_maya");
@@ -1746,7 +1746,7 @@ const EPISODE2_PART1_SCENES = {
                 applyTone("factual", { chloeDirect: true, targetNpc: "chloe" });
                 state.mem.lastBeatReaction = chloeStateLine(
                   "Chloe nods slowly, tapping her iced coffee cup with a manicured nail. \"Spot on about both of them.\"",
-                  "Chloe gives a measured nod, recognizing the clean read on the cohort. \"Accurate.\""
+                  "Chloe gives one short nod, tapping her cup once against the stone. \"Accurate.\""
                 );
                 advanceGetToKnowYouBeat();
                 goToScene("ep2_lunch_arc_chloe_maya");
@@ -1758,8 +1758,8 @@ const EPISODE2_PART1_SCENES = {
                 state.rep.maya += 2;
                 applyTone("complimentary", { chloeDirect: true, targetNpc: "maya" });
                 state.mem.lastBeatReaction = chloeStateLine(
-                  "Maya smiles warmly, and Chloe's shoulders drop an inch as she relaxes into the bench. \"Glad we passed the vibe check.\"",
-                  "Maya smiles warmly, while Chloe watches you with a quiet, evaluating look. \"We don't waste lunch on boring company.\""
+                  "Maya sets her bottle down, and Chloe's shoulders drop an inch as she leans back. \"Glad we passed the vibe check.\"",
+                  "Maya sets her bottle down, while Chloe's thumb rests still on her phone. \"We don't waste lunch on boring company.\""
                 );
                 advanceGetToKnowYouBeat();
                 goToScene("ep2_lunch_arc_chloe_maya");
@@ -1771,7 +1771,7 @@ const EPISODE2_PART1_SCENES = {
                 applyTone("bully", { chloeDirect: true, targetNpc: "chloe" });
                 state.mem.lastBeatReaction = chloeStateLine(
                   "Chloe's smile tightens for a beat before she forces a light scoff. \"Oh, so you're an expert on me now?\"",
-                  "Chloe's jaw sets coolly, her gaze sharpening like flint across the table. \"Say that again if you think I won't check you.\""
+                  "Chloe's jaw locks; she slides her phone an inch closer to her elbow. \"Say that again if you think I won't check you.\""
                 );
                 advanceGetToKnowYouBeat();
                 goToScene("ep2_lunch_arc_chloe_maya");
@@ -1786,7 +1786,7 @@ const EPISODE2_PART1_SCENES = {
           text: [
             state.mem.lastBeatReaction,
             chloeStateLine(
-              "Maya hides a quiet smile behind her water bottle while Chloe narrows her eyes playfully at you across the table. \"Excuse me, I do not wear a costume,\" Chloe protests, though there's zero real heat behind it.",
+              "Maya hides a quiet smile behind her water bottle while Chloe narrows her eyes across the table, hiding the twitch at the corner of her mouth. \"Excuse me, I do not wear a costume,\" Chloe protests, though there's zero real heat behind it.",
               "Maya hides a quiet smile behind her water bottle while Chloe holds your gaze evenly across the table. \"I don't wear a costume,\" Chloe replies smoothly, her tone cool and deliberate."
             ),
             "Maya leans forward slightly. \"She spent forty minutes picking out that cropped jacket before 8 AM so nobody would guess she stayed up outlining macroeconomics.\""
@@ -1892,7 +1892,7 @@ const EPISODE2_PART1_SCENES = {
                 applyTone("complimentary", { chloeDirect: true, targetNpc: "maya" });
                 state.mem.lastBeatReaction = chloeStateLine(
                   "Maya looks pleased, and Chloe nods with an easy smile.",
-                  "Maya looks pleased, while Chloe gives a brief, composed nod."
+                  "Maya smiles quietly, while Chloe gives one brief nod and reaches for her bag."
                 );
                 advanceGetToKnowYouBeat();
                 goToScene("ep2_lunch_arc_chloe_maya");
@@ -1908,7 +1908,7 @@ const EPISODE2_PART1_SCENES = {
             state.mem.lastBeatReaction,
             "Maya nods softly. \"I'm going for a little while—Chloe promised we wouldn't stay if it gets sloppy.\"",
             chloeStateLine(
-              "Chloe rolls her eyes playfully. \"I said I'd behave. Mostly.\"",
+              "Chloe rolls her eyes, pulling her jacket back over one shoulder. \"I said I'd behave. Mostly.\"",
               "Chloe lifts one eyebrow with a dry half-smile. \"I said I'd keep it civilized. Mostly.\""
             )
           ].filter(Boolean),
@@ -1998,7 +1998,7 @@ const EPISODE2_PART1_SCENES = {
           state.mem.lastBeatReaction,
           chloeStateLine(
             "You, Chloe, and Maya hurry up the Block B stairs together—Chloe laughing breathlessly beside you as you reach the lecture hall seven minutes past the bell.",
-            "You, Chloe, and Maya hurry up the Block B stairs together—Chloe keeping sharp, composed pace beside you as you reach the lecture hall seven minutes past the bell."
+            "You, Chloe, and Maya hurry up the Block B stairs together—Chloe matching your stride without rushing as you reach the lecture hall seven minutes past the bell."
           )
         ].filter(Boolean),
         choices: [
@@ -2039,7 +2039,7 @@ const EPISODE2_PART1_SCENES = {
           text: [state.mem.lastBeatReaction, prompts[beat - 1]].filter(Boolean),
           choices: [
             {
-              label: "Match their sharp, playful energy with a dry tease.",
+              label: "Fire back before Brandy can finish her sentence.",
               action: () => {
                 state.rep.brandy += 2;
                 state.rep.mandy += 2;
@@ -2050,7 +2050,7 @@ const EPISODE2_PART1_SCENES = {
               }
             },
             {
-              label: "Keep your answer grounded and unbothered.",
+              label: "Keep your voice level and let them talk themselves out.",
               action: () => {
                 applyTone("factual", { targetNpc: "brandy" });
                 state.mem.lastBeatReaction = "Both twins nod, visibly respecting that you don't try too hard to match their volume.";
@@ -2200,7 +2200,7 @@ const EPISODE2_PART1_SCENES = {
         const prompts = [
           "Rob and Malik stack three lunch trays at the back corner of the dining terrace, immediately breaking down the morning's Hide & Seek chaos.",
           "Malik leans back in his chair, braids swinging as he laughs. \"Bro, Elliot looked like he was about to file a formal complaint when Max blew that whistle.\"",
-          "Rob nods toward you with genuine respect. \"You hold your own without running your mouth. Respect that.\"",
+          "Rob gives you one solid nod, resting his boot on the bench. \"You hold your own without running your mouth. Respect that.\"",
           "The conversation rolls from campus pickup basketball to who's showing up at the pavilion shelter hangout tonight.",
           "Malik sketches out the evening plan—music, Truth or Dare, Spin the Bottle—while Rob ribs him about talking big.",
           "By the time Malik finishes his story, the dining terrace has cleared out and the afternoon lecture is already underway."

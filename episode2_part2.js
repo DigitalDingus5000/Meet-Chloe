@@ -1,21 +1,6 @@
 // ============================================================================
 // MEET CHLOE — CHAPTER ONE: EPISODE TWO, PART 2 (episode2_part2.js)
-// Covers Scenes 5–6, Bonus Scenes, & Finale Dossier:
-// - Scene 5 Router: Post-Afternoon Class (4 beats/person, Low/High Aura entry, Yesterday's Homework)
-//   OR Conditional Brandon Side-Event (only if failed all job checks, failed Teacher's Pet, & alone)
-// - Convergence Bridge: 4:30 PM West Pines Path -> Scene 6 School Hangout
-// - Scene 6: School Hangout (6 beats/person, 8-person Truth or Dare, 5-turn Spin the Bottle,
-//   CONTROL vs PURSUE Multi-Girl Kiss Meltdown + High/Low Control intervention)
-// - Winding Down -> Extended Bonus Scenes:
-//     * Single-Girl Sleepover (HOT girl + High Aura -> 6 beats -> SFW sex scene + non-negotiable GF claim)
-//     * Group Sleepover (Multi-person 6 beats/person -> High Aura + all HOT + Chloe PURSUE + High Control + Uber cash check -> Threesome/Foursome/Fivesome + Uber home OR normal sleepover)
-//     * Chloe Alone Sleepover (VIP party invite branch w/ GF refusal vs Max party OR 6-beat SleptWithChloe / Boyfriend-Rejection matrix check)
-//     * Invite-Only VIP Mixer Party:
-//         - Anonymous Invite from Ep.1 -> Ally (2nd-yr Asian Pick Me, Tanya rival) + Brandon interruption
-//         - Go Alone (Tanya + Nate sabotage) OR Go With Chloe
-//           (Joined by Max -> Low Aura = Max leaves w/ Chloe; High Aura + High Control & Mastery = Chloe stays;
-//            High Aura + Low Control = Fight Max option -> guaranteed loss)
-// - Episode 2 Finale Dossier (Reveals Hidden Stats, 2x2 Matrix, HOT/NOT, & Choice-Memory Log)
+// Covers Scenes 5–6, Bonus Scenes, & Finale Dossier
 // Depends on: characters.js, engine.js, episode2_part1.js
 // ============================================================================
 
@@ -81,7 +66,9 @@ function ep2BrandonStanding() {
 function ep2IsChloeGirlfriend() {
   return Boolean(
     state.mem.chloeGirlfriend ||
+    state.mem.isChloeBoyfriend ||
     state.mem.girlfriend === "chloe" ||
+    state.mem.night1Ending === "chloe_boyfriend_accepted" ||
     state.mem.night1Ending === "pursue_room_six_beats_sfw_bf"
   );
 }
@@ -89,15 +76,21 @@ function ep2IsChloeGirlfriend() {
 function ep2SleptWithChloe() {
   return Boolean(
     state.mem.sleptWithChloe ||
-    state.mem.night1Ending === "pursue_dorm_sfw" ||
-    state.mem.night1Ending === "pursue_room_six_beats_sfw_bf" ||
-    state.mem.night1Ending === "pursue_room_six_beats_sfw_refused"
+    [
+      "chloe_dorm_sfw",
+      "chloe_boyfriend_accepted",
+      "chloe_boyfriend_refused",
+      "pursue_dorm_sfw",
+      "pursue_room_six_beats_sfw_bf",
+      "pursue_room_six_beats_sfw_refused"
+    ].includes(state.mem.night1Ending)
   );
 }
 
 function ep2RejectedChloeBoyfriend() {
   return Boolean(
     state.mem.rejectedChloeBoyfriend ||
+    state.mem.night1Ending === "chloe_boyfriend_refused" ||
     state.mem.night1Ending === "pursue_room_six_beats_sfw_refused"
   );
 }
@@ -120,12 +113,12 @@ const EPISODE2_PART2_SCENES = {
         startGetToKnowYouArc("ep2_brandon_side", "brandon", "ep2_post_class_convergence", 4);
         return {
           text: [
-            "You walk down the Block B corridor alone at 1:54 PM—no Council liaison role, no Teacher's Pet leverage from yesterday, and the heavy oak door to Lecture Room 4 already latched shut with Vance's voice booming behind the glass.",
-            "On the wooden bench outside the stairwell alcove sits a familiar figure with tapered locs, wired studio headphones around his collar, and a beat-up lyric notebook balanced on one knee."
+            "By 1:54 PM, the Block B corridor has emptied out. The heavy oak door to Lecture Room 4 is already latched shut, Professor Vance's voice carrying muffled and relentless through the frosted glass.",
+            "On the wooden bench outside the stairwell alcove sits a familiar figure—tapered locs, wired studio headphones around his collar, and a beat-up lyric notebook balanced on one knee."
           ],
           choices: [
             {
-              label: "Drop onto the bench beside Brandon instead of knocking on Vance's locked door.",
+              label: "Drop onto the bench beside Brandon instead of knocking on Vance's door.",
               action: () => {
                 goToScene("ep2_scene5_brandon");
               }
@@ -154,7 +147,7 @@ const EPISODE2_PART2_SCENES = {
 
       return {
         text: [
-          "You reach the heavy double doors of Block B Lecture Room 4 seven minutes past the bell—stuck with the exact company you spent lunch with as Professor Vance's voice carries through the transom."
+          "You reach the heavy double doors of Block B Lecture Room 4 seven minutes past the bell, Vance's voice already echoing through the transom."
         ],
         choices: [
           {
@@ -183,7 +176,7 @@ const EPISODE2_PART2_SCENES = {
       if (beat === 1) {
         return {
           text: [
-            "Brandon looks up from his lyric notebook, tapping his pen twice against his knee as he recognizes you. \"Look who's locked out of the circus,\" he says with an easy, laid-back smirk. \"No Council badge, no front-row gold star—just out here breathing actual air.\""
+            "Brandon looks up from his lyric notebook, tapping his pen twice against his knee as he recognizes you. \"Look who's locked out of the circus,\" he says with an easy smirk. \"No council lanyard, no front-row gold star—just out here breathing actual air.\""
           ],
           choices: [
             {
@@ -213,8 +206,8 @@ const EPISODE2_PART2_SCENES = {
       if (beat === 2) {
         return {
           text: [
-            "Brandon laughs, sliding one wired headphone cup off his ear and handing it over so you can hear the raw beat looping from his phone—crisp snare, heavy sub-bass, and an unmixed vocal hook he cut last night.",
-            "\"People around here stress over who sits where at lunch like it's life or death,\" Brandon says, shaking his tapered locs back. \"Meanwhile half of them couldn't survive five minutes without a group chat telling them what to think.\""
+            "Brandon laughs, sliding one wired headphone cup off his ear and handing it over. A raw beat loops from his phone—crisp snare, heavy sub-bass, and an unmixed vocal hook he cut last night.",
+            "\"People around here stress over who sits where at lunch like it's life or death,\" Brandon says, shaking his locs back. \"Meanwhile half of them couldn't survive five minutes without a group chat telling them what to think.\""
           ],
           choices: [
             {
@@ -227,7 +220,7 @@ const EPISODE2_PART2_SCENES = {
               }
             },
             {
-              label: "\"True. Half the fresher class is terrified of standing alone for ten minutes.\"",
+              label: "\"Half this fresher class is terrified of standing alone for ten minutes.\"",
               action: () => {
                 state.control = clamp(state.control + 3, 0, 100);
                 advanceGetToKnowYouBeat();
@@ -241,11 +234,11 @@ const EPISODE2_PART2_SCENES = {
       if (beat === 3) {
         return {
           text: [
-            "Brandon tucks his notebook away as the clock above the stairwell hits 4:10 PM. \"I've got a 5 o'clock session downtown, so I'm ghost before the west pines hangout starts,\" he says, standing up and offering a solid fist bump. \"Don't let those kids at the pavilion get in your head tonight.\""
+            "Brandon tucks his notebook under his arm as the stairwell clock ticks toward 4:25 PM. \"I've got a five o'clock studio slot downtown, so I'm ghost before the west pines hangout starts,\" he says, standing up and offering a fist bump. \"Don't let those kids at the pavilion get in your head tonight.\""
           ],
           choices: [
             {
-              label: "Return the fist bump as the doors of Lecture Room 4 finally swing open down the hall.",
+              label: "\"Good luck with the session, Brandon. Catch you around.\"",
               action: () => {
                 advanceGetToKnowYouBeat();
                 goToScene("ep2_scene5_brandon");
@@ -257,11 +250,11 @@ const EPISODE2_PART2_SCENES = {
 
       return {
         text: [
-          "Brandon heads down the side stairwell toward the street gate just as the rest of the cohort pours out of Block B onto the afternoon quad—tying you seamlessly back into the evening crowd."
+          "Brandon heads down the side stairwell toward the street gate right as the dismissal chime rings and the heavy doors of Lecture Room 4 swing open down the hall."
         ],
         choices: [
           {
-            label: "Rejoin the cohort heading toward the West Pines Pavilion →",
+            label: "Step into the hallway flow toward the West Pines Pavilion →",
             action: () => {
               ep2TransitionToScene("ep2_post_class_convergence");
             }
@@ -272,7 +265,7 @@ const EPISODE2_PART2_SCENES = {
   },
 
   // ==========================================================================
-  // SCENE 5 MAIN: POST-AFTERNOON CLASS (4 BEATS/PERSON, AURA ENTRY, HOMEWORK)
+  // SCENE 5 MAIN: POST-AFTERNOON CLASS (4 BEATS/PERSON, ENTRY, HOMEWORK)
   // ==========================================================================
   ep2_scene5_class: {
     id: "ep2_scene5_class",
@@ -290,29 +283,29 @@ const EPISODE2_PART2_SCENES = {
         const companionDesc =
           companion === "chloe_maya"
             ? ep2ChloeModeLine(
-                "Chloe and Maya slide into the back-left bench right beside you, Chloe leaning a fraction closer with an eager, low-key grin as the door clicks shut.",
-                "Chloe and Maya slide into the back-left bench right beside you, Chloe keeping her posture composed and coolly detached as the door clicks shut."
+                "Chloe and Maya slide into the back-left bench right beside you, Chloe leaning a fraction closer with a low, amused grin as the door clicks shut.",
+                "Chloe and Maya slide into the back-left bench right beside you, Chloe keeping her posture cool and unreadable as the door clicks shut."
               )
             : companion === "twins"
-              ? "Brandy and Mandy take the aisle seats beside you, unbothered despite arriving eight minutes past the bell."
+              ? "Brandy and Mandy claim the aisle seats beside you without blinking, dropping their bags beside the aisle eight minutes past the bell."
               : companion === "laura"
-                ? "Laura slips into the shadowed corner seat beside you, pulling her oversized black sleeve over her wrist."
+                ? "Laura slips into the shadowed corner seat beside you, tugging her oversized black sleeve over her wrist."
                 : companion === "backrow"
-                  ? "Rob and Malik squeeze onto the top wooden bench beside you, trying not to creak the floorboards."
+                  ? "Rob and Malik squeeze onto the top wooden bench beside you, trying and failing not to make the floorboards creak."
                   : "You take an open bench near the rear aisle on your own.";
 
         return {
           text: [
             highAura
-              ? "Because your Aura carries weight across the room, the latch clicks loud enough that Professor Vance stops mid-sentence, half the class turns their heads in unison, and Elliot immediately smirks from row two at your late arrival."
-              : "With a low, understated Aura, you and your lunch company slip quietly through the rear door into the back row without Vance even glancing up from the chalkboard.",
+              ? "The oak latch clicks behind you. Professor Vance's chalk freezes mid-equation. Thirty heads pivot toward the back row in unison—and in row two, Elliot's pen stills as he clocks your late entrance with a tight, sour smirk."
+              : "You slip through the rear door into the back row without drawing a glance. Vance keeps writing across the chalkboard without breaking his cadence.",
             companionDesc
           ],
           choices: [
             {
               label: highAura
-                ? "Meet Vance's stare calmly without apologizing and take your seat."
-                : "Settle smoothly into the bench and open your notebook before anyone notices.",
+                ? "Hold Vance's stare for a beat, then take your seat without apologizing."
+                : "Settle into the bench and flip your notebook open quietly.",
               action: () => {
                 if (highAura) state.control = clamp(state.control + 2, 0, 100);
                 advanceGetToKnowYouBeat();
@@ -325,33 +318,41 @@ const EPISODE2_PART2_SCENES = {
 
       if (beat === 2) {
         const hasHomework =
-          state.mem.night1Ending === "flipped_lib" ||
-          state.mem.night1Ending === "control_did_homework" ||
-          state.mem.night1Ending === "control_library_tension_raised" ||
-          state.mem.night1Ending === "pursue_library_elliot_done" ||
-          state.mem.night1Ending === "pursue_dorm_sfw" ||
-          state.mem.night1Ending === "pursue_escort_with_elliot" ||
-          state.mem.night1Ending === "pursue_room_six_beats_sfw_bf" ||
-          state.mem.night1Ending === "pursue_room_six_beats_sfw_refused" ||
-          state.mem.night1Ending === "pursue_room_six_beats_cuddle" ||
+          [
+            "flipped_lib",
+            "control_did_homework",
+            "control_library_tension_raised",
+            "chloe_dorm_sfw",
+            "escort_chloe_with_elliot",
+            "chloe_boyfriend_accepted",
+            "chloe_boyfriend_refused",
+            "cuddle_in_bed",
+            "pursue_library_elliot_done",
+            "pursue_dorm_sfw",
+            "pursue_escort_with_elliot",
+            "pursue_room_six_beats_sfw_bf",
+            "pursue_room_six_beats_sfw_refused",
+            "pursue_room_six_beats_cuddle"
+          ].includes(state.mem.night1Ending) ||
           state.mem.middayRoute === "library" ||
           npcRemembers("elliot", "ep1_outshone_elliot");
 
         return {
           text: [
-            "Ten minutes into the lecture, Vance sets down his chalk and taps the lectern. \"Before we move to pricing models, pass yesterday's diagnostic homework down to the aisle. No extensions.\"",
-            "Elliot snaps his crisp, stapled packet onto the aisle desk within two seconds, looking back toward your row to see if you're empty-handed.",
+            "Ten minutes in, Vance sets down his chalk and taps the lectern. \"Before we move to pricing models, pass yesterday's diagnostic homework down to the aisle. No extensions.\"",
+            "Elliot snaps his crisp, stapled packet onto the aisle desk within two seconds, glancing back toward your row to see if you're empty-handed.",
             hasHomework
-              ? "Because you put the hours into yesterday's work—or had it taken care of before class—your completed diagnostic sits right inside your folder, clean and ready."
-              : "Your folder is light—yesterday's detours left yesterday's diagnostic half-finished."
+              ? "Your completed diagnostic is already tucked cleanly inside your folder, stapled and ready."
+              : "Your folder is thin—yesterday's detours left the diagnostic half-finished."
           ],
           choices: hasHomework
             ? [
                 {
-                  label: "Pass your completed homework down the row cleanly—holding your academic standing.",
+                  label: "Pass your completed packet down the row.",
                   action: () => {
                     state.mastery = clamp(state.mastery + 3, 0, 100);
                     promoteGrade();
+                    state.mem.homeworkBluffOutcome = null;
                     recordChoiceMemory("ep2_submitted_homework", "elliot", "Turned in yesterday's homework cleanly during the post-afternoon class.");
                     advanceGetToKnowYouBeat();
                     goToScene("ep2_scene5_class");
@@ -360,21 +361,25 @@ const EPISODE2_PART2_SCENES = {
               ]
             : [
                 {
-                  label: "Hand in the partial outline with a straight face—taking the minor grade hit without flinching.",
+                  label: "\"Here's the outline—I'll take the hit on the back half.\"",
                   action: () => {
                     demoteGrade();
+                    state.mem.homeworkBluffOutcome = "partial";
                     recordChoiceMemory("ep2_missed_homework", "elliot", "Got caught short when Vance collected yesterday's homework.");
                     advanceGetToKnowYouBeat();
                     goToScene("ep2_scene5_class");
                   }
                 },
                 {
-                  label: "Bluff smoothly that you uploaded the digital draft before the 1:45 cutoff.",
+                  label: "\"I uploaded the digital draft before the 1:45 cutoff—check the portal.\"",
                   action: () => {
                     if (state.control >= 56) {
                       state.control = clamp(state.control + 2, 0, 100);
+                      state.mem.homeworkBluffOutcome = "passed";
                     } else {
                       demoteGrade();
+                      state.mem.homeworkBluffOutcome = "failed";
+                      recordChoiceMemory("ep2_missed_homework", "elliot", "Tried to bluff Vance about an online upload and got called out.");
                     }
                     advanceGetToKnowYouBeat();
                     goToScene("ep2_scene5_class");
@@ -385,30 +390,40 @@ const EPISODE2_PART2_SCENES = {
       }
 
       if (beat === 3) {
+        const bluffLine =
+          state.mem.homeworkBluffOutcome === "passed"
+            ? "Vance squints at you for two seconds, then clicks his pen and moves down the aisle without calling your bluff. Elliot's jaw tightens in row two."
+            : state.mem.homeworkBluffOutcome === "failed"
+              ? "Vance doesn't blink. \"The portal closed at noon, not 1:45. Zero on the check-in.\" Elliot suppresses a smug cough behind his sleeve."
+              : state.mem.homeworkBluffOutcome === "partial"
+                ? "Vance takes the thin packet, ticks his roster once without looking up, and moves on."
+                : null;
+
         const banterText =
           companion === "chloe_maya"
             ? ep2ChloeModeLine(
-                "Under the desk, Chloe slides a folded corner of paper toward your wrist with 'Pavilion. 6 PM' and a small smiley drawn beside it—clearly leaning into seeing you tonight. Maya gives a soft nod beside her.",
-                "Under the desk, Chloe slides a folded corner of paper toward your wrist with two crisp words: 'Pavilion. 6 PM.' Her posture stays guarded and composed as she sets the terms cleanly."
+                "Under the desk, Chloe slides a folded corner of paper toward your wrist—'Pavilion. 6 PM' with a small smiley inked beside it. Maya nudges her elbow and shakes her head fondly.",
+                "Under the desk, Chloe slides a folded corner of paper toward your wrist with two crisp words: 'Pavilion. 6 PM.' She keeps her eyes on the chalkboard without giving anything away."
               )
             : companion === "twins"
-              ? "Mandy leans over whispering bets on who's folding first at tonight's shelter hangout while Brandy rolls her eyes with a smirk."
+              ? "Mandy leans over, whispering bets on who's folding first at tonight's pavilion hangout while Brandy rolls her eyes with a smirk."
               : companion === "laura"
-                ? "Laura scribbles a single black star on the corner of your page—confirming she's actually showing up to the pavilion tonight."
+                ? "Laura scribbles a single black star on the corner of your page—silent confirmation she's actually showing up tonight."
                 : companion === "backrow"
-                  ? "Malik whispers the speaker playlist he lined up for the pavilion shelter tonight while Rob nods along."
-                  : "Across the aisle, Malik signals two fingers toward the west pines—tonight's shelter hangout is still on.";
+                  ? "Malik leans forward to show you the speaker playlist he lined up for the pavilion tonight while Rob nods in approval."
+                  : "Across the aisle, Malik holds up two fingers toward the west pines—tonight's hangout is still on.";
 
         return {
           text: [
-            "The lesson rolls forward through supply shocks and elasticity curves as afternoon sunlight turns amber across the chalkboard.",
+            ...(bluffLine ? [bluffLine] : []),
+            "The lecture rolls forward through supply shocks and elasticity curves as afternoon light turns amber across the chalkboard.",
             banterText
           ],
           choices: [
             {
               label: ep2ChloeChoiceLabel(
-                "Give Chloe a subtle, confident nod back as the clock ticks toward dismissal.",
-                "Give a measured, composed nod as the clock ticks toward dismissal."
+                "Catch Chloe's eye and give a quick, knowing nod.",
+                "Give one short nod and tuck the note into your pocket."
               ),
               action: () => {
                 advanceGetToKnowYouBeat();
@@ -421,11 +436,11 @@ const EPISODE2_PART2_SCENES = {
 
       return {
         text: [
-          "At 4:25 PM sharp, the dismissal chime echoes down Block B. Notebooks snap shut and the entire fresher cohort streams out toward the west pines for the evening hangout."
+          "At 4:25 PM sharp, the dismissal chime echoes down Block B. Notebooks snap shut and the fresher cohort spills out toward the west pines for the evening."
         ],
         choices: [
           {
-            label: "Step out of Block B and converge with the crowd →",
+            label: "Step out of Block B with the crowd →",
             action: () => {
               ep2TransitionToScene("ep2_post_class_convergence");
             }
@@ -436,7 +451,7 @@ const EPISODE2_PART2_SCENES = {
   },
 
   // ==========================================================================
-  // CONVERGENCE BRIDGE: 4:30 PM WEST PINES PATH (ALL SCENE 5 BRANCHES REJOIN)
+  // CONVERGENCE BRIDGE: DUSK TRAIL -> SCENE 6 SCHOOL HANGOUT
   // ==========================================================================
   ep2_post_class_convergence: {
     id: "ep2_post_class_convergence",
@@ -450,19 +465,19 @@ const EPISODE2_PART2_SCENES = {
 
       const councilNote =
         state.mem.tanyaAcknowledged || state.tanyaStatus === "HOT"
-          ? "Tanya's HOT acknowledgement from the Student Council assembly still carries quiet weight as you walk the dusk trail."
+          ? "Word of Tanya backing you at the morning assembly already travels ahead of you—even upperclassmen give a second glance as you pass."
           : ep2PassedAnyJobCheck()
-            ? "Your Student Council role selection from the morning assembly sets you apart as the cohort heads toward the pines."
-            : "The afternoon's morning assembly and seminars are behind you as the dusk trail opens up.";
+            ? "Your new Student Council badge peeks out from your collar, drawing a few quiet looks from the fresher line."
+            : "The morning's assembly and afternoon lectures are finally behind everyone as the dusk trail opens up.";
 
       return {
         text: [
-          "By 5:45 PM, the gravel footpath winding behind the west pines hums with footsteps, portable bass speakers, and paper bags of snacks. " + councilNote,
-          "Every detour from the afternoon converges at the timber-framed Pavilion Shelter overlooking the lower pond—where string lights flicker on above wooden benches and the core fresher circle gathers for the night."
+          "By 5:45 PM, the gravel footpath behind the west pines hums with footsteps, portable bass, and paper bags of snacks. " + councilNote,
+          "Every detour from the afternoon converges at the timber-framed Pavilion Shelter overlooking the lower pond—where warm string lights flicker on above wooden benches and the core fresher circle gathers."
         ],
         choices: [
           {
-            label: "Step under the pavilion lights and join the circle (Scene 6: The School Hangout).",
+            label: "Step under the pavilion lights and join the circle.",
             action: () => {
               startGetToKnowYouArc("ep2_hangout_arc", "chloe", "ep2_winding_down", 6);
               goToScene("ep2_scene6_hangout");
@@ -474,7 +489,7 @@ const EPISODE2_PART2_SCENES = {
   },
 
   // ==========================================================================
-  // SCENE 6: THE SCHOOL HANGOUT (6 BEATS + TRUTH OR DARE + 5-TURN SPIN THE BOTTLE + MELTDOWNS)
+  // SCENE 6: THE SCHOOL HANGOUT (6 BEATS + TRUTH OR DARE + 5-TURN SPIN THE BOTTLE)
   // ==========================================================================
   ep2_scene6_hangout: {
     id: "ep2_scene6_hangout",
@@ -482,7 +497,10 @@ const EPISODE2_PART2_SCENES = {
     title: "The School Hangout — West Pines Pavilion",
     presentNPCs: ["chloe", "maya", "brandy", "mandy", "rob", "malik", "elliot"],
     render: () => {
-      const baseCast = ["chloe", "maya", "brandy", "mandy", "rob", "malik", "elliot"];
+      const baseCast = ["brandy", "mandy", "rob", "malik", "elliot"];
+      if (!state.mem.bitter_meltdown) {
+        baseCast.unshift("chloe", "maya");
+      }
       if (knowsLaura(state)) baseCast.push("laura");
       state.presentNPCs = baseCast;
 
@@ -492,20 +510,20 @@ const EPISODE2_PART2_SCENES = {
       if (beat === 1) {
         const lauraLine = knowsLaura(state)
           ? "Near the shadowed corner post, Laura leans against the timber beam in her black layers, nursing a canned soda with a deadpan half-smirk."
-          : "An unfamiliar goth girl in black layers sits quietly near the far post, keeping to herself outside the main circle.";
+          : "A quiet girl in oversized black layers sits near the far post, keeping to herself outside the main circle.";
 
         return {
           text: [
             "Eight voices overlap under the warm string lights of the West Pines Pavilion. Malik drops a Bluetooth speaker onto the center crate while Rob passes out cold sodas.",
             ep2ChloeModeLine(
-              "Chloe sits cross-legged on the wide bench beside Maya, golden hair catching the amber bulbs and shooting you a quick, warm, teasing look; Brandy and Mandy claim the opposite rail; Elliot sits stiffly at the edge trying to prove he isn't a square; and " + lauraLine,
-              "Chloe sits cross-legged on the wide bench beside Maya, golden hair catching the amber bulbs and holding a cool, composed, unbothered gaze; Brandy and Mandy claim the opposite rail; Elliot sits stiffly at the edge trying to prove he isn't a square; and " + lauraLine
+              "Chloe sits cross-legged on the wide bench beside Maya, golden hair catching the amber bulbs as she shoots you a quick, teasing look. Brandy and Mandy claim the opposite rail; Elliot sits stiffly at the edge trying to prove he isn't a square; and " + lauraLine,
+              "Chloe sits cross-legged on the wide bench beside Maya, golden hair catching the amber bulbs thumb resting still on the edge of her phone. Brandy and Mandy claim the opposite rail; Elliot sits stiffly at the edge trying to prove he isn't a square; and " + lauraLine
             ),
-            "Malik claps twice. \"Eight-person Truth or Dare queue first—no dodging, no weak answers. Starting with you.\""
+            "Malik claps twice. \"Truth or Dare first—no dodging, no weak answers. Starting with you.\""
           ],
           choices: [
             {
-              label: "Take Truth: \"Tell the circle who in this pavilion is hiding the biggest secret behind their reputation.\"",
+              label: "\"Truth. Someone in this pavilion is hiding a real streak behind their nice-kid reputation.\"",
               action: () => {
                 applyTone("tease", { chloeDirect: true, targetNpc: "chloe", memoryTag: "ep2_tod_truth", memoryText: "Picked Truth at the pavilion hangout and hinted at hidden reputations." });
                 advanceGetToKnowYouBeat();
@@ -513,7 +531,7 @@ const EPISODE2_PART2_SCENES = {
               }
             },
             {
-              label: "Take Dare: \"Let Malik read your last three sent DMs out loud without flinching.\"",
+              label: "\"Dare. Pass the phone—read my last three sent DMs out loud, Malik.\"",
               action: () => {
                 state.aura = clamp(state.aura + 3, 0, 100);
                 state.rep.malik += 3;
@@ -523,7 +541,7 @@ const EPISODE2_PART2_SCENES = {
               }
             },
             {
-              label: "Take Truth: \"Admit Maya is the only person here who actually kept everyone sane today.\"",
+              label: "\"Truth. Maya's the only person here who actually kept everyone sane today.\"",
               action: () => {
                 state.rep.maya += 4;
                 applyTone("complimentary", { chloeDirect: true, targetNpc: "maya" });
@@ -532,7 +550,7 @@ const EPISODE2_PART2_SCENES = {
               }
             },
             {
-              label: "Take Dare: \"Call out Elliot's highlighters and Nate's fake VIP act in one breath.\"",
+              label: "\"Dare? Easy—Elliot's highlighters and Nate's fake VIP act belong in the same trash can.\"",
               action: () => {
                 state.rep.elliot -= 4;
                 state.rep.brandy += 2;
@@ -548,12 +566,12 @@ const EPISODE2_PART2_SCENES = {
       if (beat === 2) {
         return {
           text: [
-            "The Truth or Dare queue whips around the eight-person circle—Brandy dares Elliot to chug warm ginger ale without blinking; Maya chooses Truth and admits she almost took a train home on day one; Chloe takes Dare and swaps jackets with Rob for ten minutes.",
+            "The Truth or Dare queue whips around the circle—Brandy dares Elliot to chug warm ginger ale without blinking; Maya picks Truth and admits she almost took a train home on day one; Chloe takes Dare and swaps jackets with Rob for ten minutes.",
             "Then Malik sets an empty glass bottle flat on the center plank and spins it hard. \"Five-turn Spin the Bottle,\" Malik grins. \"Wherever the neck lands, if she's feeling you, you don't chicken out.\""
           ],
           choices: [
             {
-              label: "Step into Turn 1 of Spin the Bottle.",
+              label: "Lean forward as the bottle clatters across the plank.",
               action: () => {
                 advanceGetToKnowYouBeat();
                 goToScene("ep2_scene6_hangout");
@@ -568,16 +586,16 @@ const EPISODE2_PART2_SCENES = {
         return {
           text: [
             ep2ChloeModeLine(
-              "Turn 1 lands on Chloe—she locks eyes with you across the crate with an unmistakable spark in PURSUE mode before Malik spins again and Turn 2 lands squarely on Brandy.",
-              "Turn 1 lands on Chloe—she holds a cool, measured look in CONTROL mode as the bottle passes before Malik spins again and Turn 2 lands squarely on Brandy."
+              "The bottle slows toward Chloe first. She doesn't look away—her chin tilts up with a sudden spark as she mouths, 'Your move,' before Malik spins again and the neck settles squarely on Brandy.",
+              "The bottle slows toward Chloe first. She rests her chin lightly on her knuckles, gaze cool and unreadable, before Malik spins again and the neck settles squarely on Brandy."
             ),
             brandyHot
-              ? "Brandy doesn't blink—she leans forward onto her knees, glossy lips curving in a challenge because you've got the Aura and sharp banter she respects."
-              : "Brandy crosses her arms with a dry laugh, waving two fingers dismissively—she's not giving freebies to someone who hasn't earned her interest."
+              ? "Brandy doesn't blink—she leans forward onto her knees, glossy lips curving in a challenge."
+              : "Brandy crosses her arms with a dry laugh, waving two fingers dismissively. \"Not tonight, rookie.\""
           ],
           choices: [
             {
-              label: "Lean in and kiss Chloe smoothly—slow, controlled, letting the tension hang in the air.",
+              label: "Ignore the second spin and lean in to kiss Chloe—slow and unhurried.",
               action: () => {
                 registerHangoutKiss("chloe");
                 adjustChloeMatrix(2, 4);
@@ -590,7 +608,7 @@ const EPISODE2_PART2_SCENES = {
             ...(brandyHot
               ? [
                   {
-                    label: "Take Brandy's dare—kiss her boldly with a confident smirk while the circle cheers.",
+                    label: "\"Fair enough—don't blink.\" Cross the circle and kiss Brandy while everyone hoots.",
                     action: () => {
                       const meltdown = registerHangoutKiss("brandy");
                       state.rep.brandy += 5;
@@ -605,7 +623,7 @@ const EPISODE2_PART2_SCENES = {
                 ]
               : []),
             {
-              label: "Play it cool with a teasing half-smile and pass the spin to the next turn.",
+              label: "\"Save the encore for later.\" Flick the bottle back into the center with a smirk.",
               action: () => {
                 applyTone("tease", { chloeDirect: true, targetNpc: "brandy" });
                 advanceGetToKnowYouBeat();
@@ -618,22 +636,28 @@ const EPISODE2_PART2_SCENES = {
 
       if (beat === 4) {
         const mandyHot = isGirlHot("mandy", state);
-        const mayaHot = isGirlHot("maya", state);
+        const mayaPresent = !state.mem.bitter_meltdown;
+        const mayaHot = mayaPresent && isGirlHot("maya", state);
+
         return {
           text: [
-            "The bottle clatters across the wood—Turn 3 points at Mandy, and Turn 4 spins past Rob straight toward Maya.",
+            state.mem.bitter_meltdown
+              ? "With Chloe and Maya gone down the dark trail, the circle feels smaller—and sharper. Malik spins anyway, and the bottle slows toward Mandy."
+              : "The bottle clatters across the wood—pointing at Mandy on Turn 3, then spinning past Rob straight toward Maya on Turn 4.",
             mandyHot
-              ? "Mandy tilts her head with a playful, wicked grin, tapping her silver rings against her knee."
+              ? "Mandy tilts her head tapping her silver rings once against her knee, waiting to see if you'll blink."
               : "Mandy laughs and shakes her head, tossing the bottle back to Malik.",
-            mayaHot
-              ? "Maya's cheeks flush warm under the amber lights, though she doesn't look away—her soft, grounded gaze steady on yours."
-              : "Maya tucks a strand of hair behind her ear with a polite, shy smile, keeping her distance."
+            mayaPresent
+              ? mayaHot
+                ? "Maya's cheeks flush warm under the amber lights, though she doesn't look away—her soft gaze steady on yours."
+                : "Maya tucks a strand of hair behind her ear with a polite, shy smile, keeping her distance."
+              : "The empty space on the bench beside the rail sits conspicuously quiet."
           ],
           choices: [
             ...(mandyHot
               ? [
                   {
-                    label: "Kiss Mandy with sharp, playful chemistry—matching her irreverent energy.",
+                    label: "Take Mandy's grin as an invitation and kiss her right there.",
                     action: () => {
                       const meltdown = registerHangoutKiss("mandy");
                       state.rep.mandy += 5;
@@ -650,7 +674,7 @@ const EPISODE2_PART2_SCENES = {
             ...(mayaHot
               ? [
                   {
-                    label: "Kiss Maya gently and respectfully—warm, unhurried, and genuine.",
+                    label: "Step over to Maya, brush a loose strand behind her ear, and kiss her.",
                     action: () => {
                       const meltdown = registerHangoutKiss("maya");
                       state.rep.maya += 5;
@@ -665,7 +689,7 @@ const EPISODE2_PART2_SCENES = {
                 ]
               : []),
             {
-              label: "Keep your composure and pass the bottle cleanly for Turn 5.",
+              label: "\"Keep it moving, Malik. Last spin.\"",
               action: () => {
                 state.control = clamp(state.control + 2, 0, 100);
                 advanceGetToKnowYouBeat();
@@ -679,14 +703,16 @@ const EPISODE2_PART2_SCENES = {
       if (beat === 5) {
         const lauraKnown = knowsLaura(state);
         const lauraHot = lauraKnown && isGirlHot("laura", state);
+        const chloePresent = !state.mem.bitter_meltdown;
+
         return {
           text: [
             lauraKnown
               ? lauraHot
-                ? "Turn 5 wobbles to a halt pointing toward the shadowed corner post where Laura stands in her oversized black layers. She doesn't flinch—just steps into the edge of the string light with deadpan intrigue."
-                : "Turn 5 points toward Laura by the post; she gives a flat, unimpressed look and flicks the bottle back into the center."
-              : "Turn 5 spins fast across the plank, landing between Chloe and Malik as Rob yells 'Double or nothing!'",
-            "Around the pavilion, the energy shifts from loud dares to low, late-evening conversations as phones start lighting up with invitations to the exclusive VIP Mixer Party across campus."
+                ? "The final spin wobbles to a halt pointing toward the shadowed corner post where Laura stands in her oversized black layers. She doesn't flinch—just steps into the edge of the string light with deadpan intrigue."
+                : "The final spin points toward Laura by the post; she gives a flat, unimpressed look and flicks the bottle back into the center."
+              : "The final spin whirs fast across the plank, landing right between Rob and Malik as Rob yells, 'Double or nothing!'",
+            "Around the pavilion, the energy drops from loud dares to low, late-evening conversations as phones start lighting up with invitations to the VIP Mixer across campus."
           ],
           choices: [
             ...(lauraHot
@@ -706,24 +732,36 @@ const EPISODE2_PART2_SCENES = {
                   }
                 ]
               : []),
-            {
-              label: ep2ChloeChoiceLabel(
-                "Lean back beside Chloe as the final spin wraps up—letting her stay close.",
-                "Lean back beside Chloe as the final spin wraps up—keeping things composed and low-key."
-              ),
-              action: () => {
-                adjustChloeMatrix(2, 1);
-                advanceGetToKnowYouBeat();
-                goToScene("ep2_scene6_hangout");
-              }
-            }
+            ...(chloePresent
+              ? [
+                  {
+                    label: ep2ChloeChoiceLabel(
+                      "Drop onto the bench beside Chloe as the game winds down.",
+                      "Take the empty spot beside Chloe as the game winds down."
+                    ),
+                    action: () => {
+                      adjustChloeMatrix(2, 1);
+                      advanceGetToKnowYouBeat();
+                      goToScene("ep2_scene6_hangout");
+                    }
+                  }
+                ]
+              : [
+                  {
+                    label: "Grab a cold soda from the crate and lean against the rail.",
+                    action: () => {
+                      advanceGetToKnowYouBeat();
+                      goToScene("ep2_scene6_hangout");
+                    }
+                  }
+                ])
           ]
         };
       }
 
       return {
         text: [
-          "Malik turns the speaker volume down to a low bass hum as the night air cools off the pond. Bottles are gathered, jackets pulled back on, and the circle begins breaking into smaller pairs."
+          "Malik turns the speaker volume down to a low bass hum as cool night air rolls off the pond. Bottles are gathered, jackets pulled back on, and the circle begins breaking into smaller pairs."
         ],
         choices: [
           {
@@ -738,7 +776,7 @@ const EPISODE2_PART2_SCENES = {
   },
 
   // ==========================================================================
-  // CHLOE MULTI-GIRL KISS MELTDOWN (CONTROL VS PURSUE + HIGH/LOW CONTROL INTERVENTION)
+  // CHLOE MULTI-GIRL KISS MELTDOWN (LOOPS BACK INTO SCENE 6 HANGOUT)
   // ==========================================================================
   ep2_chloe_meltdown: {
     id: "ep2_chloe_meltdown",
@@ -752,35 +790,37 @@ const EPISODE2_PART2_SCENES = {
       return {
         text: isPursue
           ? [
-              "The second you pull back, Chloe stands up so fast the wooden bench scrapes against the concrete. Her usual unbothered baddie armor shatters completely—cheeks flushed, eyes bright with raw, exposed jealousy because she was already in PURSUE mode without enough Comfort to trust you.",
-              "\"Unbelievable,\" Chloe snaps, voice tight and trembling in front of the circle before she turns on her heel toward the dark pine trail. \"Don't even bother texting me tonight.\""
+              "The second you pull back, Chloe stands up so fast the wooden bench scrapes loudly against the concrete. Her phone hits the bench face-down; her jaw tightens and her eyes sting.",
+              "\"Unbelievable,\" Chloe snaps, her voice tight in front of the whole circle before she turns on her heel toward the dark pine trail. \"Don't even bother texting me tonight.\""
             ]
           : [
-              "Chloe doesn't raise her voice at all—which is ten times worse. Sitting squarely in her CONTROL box with low Comfort, she locks her phone, offers a razor-cold, calculated smile to Brandy and Mandy, and stands up.",
-              "\"Cute performance,\" Chloe says icily, her voice carrying across the sudden silence. \"Have fun playing mascot for the whole fresher class.\" She walks off with Maya following quietly behind her."
+              "Chloe doesn't raise her voice at all—which makes the sudden quiet ten times sharper. She locks her phone, smooths her skirt, and gives Brandy and Mandy a slow, glassy smile.",
+              "\"Cute performance,\" Chloe says, voice flat as she zips her jacket to the collar. \"Have fun playing mascot for the whole fresher class.\" She walks off toward the trail with Maya grabbing her bag to follow."
             ],
         choices: highControl
           ? [
               {
-                label: "Use your high Emotional Control: step away from the crowd calmly and catch Chloe by the pine rail before she leaves.",
+                label: "Step away from the circle and catch Chloe quietly by the pine rail before she disappears.",
                 action: () => {
                   adjustChloeMatrix(6, 2);
                   state.rep.chloe += 4;
                   state.mem.resolvedMeltdown = true;
-                  recordChoiceMemory("ep2_resolved_meltdown", "chloe", "Used high Emotional Control to de-escalate Chloe's jealousy meltdown privately.");
-                  ep2TransitionToScene("ep2_winding_down");
+                  recordChoiceMemory("ep2_resolved_meltdown", "chloe", "Caught Chloe by the pine rail and calmed things down privately after Spin the Bottle.");
+                  advanceGetToKnowYouBeat();
+                  goToScene("ep2_scene6_hangout");
                 }
               }
             ]
           : [
               {
-                label: "Your Control wavers under the stare of the whole pavilion—watch her disappear down the path bitterly.",
+                label: "Stand there under everyone's stare and let her walk down the dark path.",
                 action: () => {
                   adjustChloeMatrix(-5, -6);
                   state.rep.chloe -= 6;
                   state.mem.bitter_meltdown = true;
                   recordChoiceMemory("ep2_bitter_meltdown", "chloe", "Let Chloe's hangout meltdown end bitterly in front of the circle.");
-                  ep2TransitionToScene("ep2_winding_down");
+                  advanceGetToKnowYouBeat();
+                  goToScene("ep2_scene6_hangout");
                 }
               }
             ]
@@ -808,20 +848,20 @@ const EPISODE2_PART2_SCENES = {
       const canSingleSleepover = hotOtherGirls.length >= 1 && state.aura >= 60;
       const canGroupSleepover = hotAllGirls.length >= 2 && !state.mem.bitter_meltdown;
       const canChloeSleepover = !state.mem.bitter_meltdown;
-      const canVIPMixer = state.aura >= 62 && !canGroupSleepover && !canSingleSleepover;
+      const canVIPMixer = state.aura >= 62;
 
       return {
         text: [
-          "By 8:30 PM, the pavilion firepit dies down to glowing embers. Distant bass thumps from the east courtyard where the invite-only VIP Mixer Party is getting underway.",
+          "By 8:30 PM, the pavilion string lights flicker against the mist rising off the pond. Distant bass thumps from the east courtyard where the invite-only VIP Mixer Party is getting underway.",
           hasAnonInvite
-            ? "Your phone pings with an anonymous message confirming your VIP Mixer entry—and right beside it, the night branches toward its final chapter."
-            : "Your phone vibrates once in your palm as the night branches toward its final chapter."
+            ? "Your phone buzzes in your palm—that anonymous Night One thread lighting up with a rooftop lounge pin—while the rest of the circle lingers on the gravel path."
+            : "Your phone vibrates once in your pocket as the last of the group lingers on the gravel path, nobody quite ready to call it a night."
         ],
         choices: [
           ...(hasAnonInvite
             ? [
                 {
-                  label: "Follow the Episode One anonymous message into the VIP Mixer Party—meet Ally (10-Beat Extended Bonus).",
+                  label: "Follow the anonymous Night One invite up to the VIP Mixer lounge.",
                   action: () => {
                     state.mem.vipMode = "ally_anon";
                     startGetToKnowYouArc("ep2_bonus_vip_ally_arc", "ally", "ep2_night2_close", 10);
@@ -833,7 +873,7 @@ const EPISODE2_PART2_SCENES = {
           ...(canSingleSleepover
             ? [
                 {
-                  label: "Invite a single HOT girl back for a 1-on-1 Sleepover (6 Story Beats — High Aura).",
+                  label: "Walk one of the girls back to your dorm alone.",
                   action: () => {
                     goToScene("ep2_single_sleepover_setup");
                   }
@@ -843,7 +883,7 @@ const EPISODE2_PART2_SCENES = {
           ...(canGroupSleepover
             ? [
                 {
-                  label: "Host an after-hours Multi-Person Sleepover (6 Story Beats per girl present).",
+                  label: "Invite a few of the girls back to the suite for an after-hours hangout.",
                   action: () => {
                     goToScene("ep2_sleepover_setup");
                   }
@@ -853,7 +893,7 @@ const EPISODE2_PART2_SCENES = {
           ...(canChloeSleepover
             ? [
                 {
-                  label: "Spend the night with Chloe alone (VIP Party Invite / Girlfriend & Matrix Sleepover Check).",
+                  label: "Pull Chloe aside before everyone splits up for the night.",
                   action: () => {
                     goToScene("ep2_chloe_alone_sleepover_router");
                   }
@@ -863,7 +903,7 @@ const EPISODE2_PART2_SCENES = {
           ...(canVIPMixer
             ? [
                 {
-                  label: "With High Aura and nothing else tying you down, go alone to the invite-only VIP Mixer Party (10-Beat Extended Bonus).",
+                  label: "Head over to the VIP Mixer Party on your own.",
                   action: () => {
                     state.mem.vipMode = "alone";
                     startGetToKnowYouArc("ep2_bonus_vip_alone_arc", "tanya", "ep2_night2_close", 10);
@@ -884,12 +924,12 @@ const EPISODE2_PART2_SCENES = {
   },
 
   // ==========================================================================
-  // BONUS SCENE S1: SINGLE-GIRL SLEEPOVER (6 BEATS + HOT CHECK -> SFW SEX + NON-NEGOTIABLE GF)
+  // BONUS SCENE S1: SINGLE-GIRL SLEEPOVER (6 BEATS)
   // ==========================================================================
   ep2_single_sleepover_setup: {
     id: "ep2_single_sleepover_setup",
     chapter: "CHAPTER I · BONUS CHAPTER",
-    title: "One-on-One Sleepover",
+    title: "Late Walk Back",
     presentNPCs: ["maya", "brandy", "mandy"],
     render: () => {
       const candidates = ["maya", "brandy", "mandy"];
@@ -898,13 +938,13 @@ const EPISODE2_PART2_SCENES = {
 
       return {
         text: [
-          "With your High Aura drawing attention all evening, one girl lingers behind at the edge of the residence walkway—waiting to see if you'll invite her upstairs alone."
+          "At the edge of the residence walkway, a few of the girls linger under the lamplight—none of them in a rush to head back to an empty dorm."
         ],
         choices: [
           ...hotCandidates.map((g) => {
             const name = CHARACTERS[g] ? CHARACTERS[g].name : g;
             return {
-              label: `Invite ${name} up for a 1-on-1 Sleepover (6 Story Beats).`,
+              label: `Ask ${name} if she wants to come upstairs for a bit.`,
               action: () => {
                 state.mem.singleSleepoverGirl = g;
                 startGetToKnowYouArc("ep2_single_sleepover_arc", g, "ep2_night2_close", 6);
@@ -913,7 +953,7 @@ const EPISODE2_PART2_SCENES = {
             };
           }),
           {
-            label: "Step back toward the walkway and reconsider your plans for the night.",
+            label: "Step back toward the pavilion path instead.",
             action: () => {
               ep2TransitionToScene("ep2_winding_down");
             }
@@ -926,7 +966,7 @@ const EPISODE2_PART2_SCENES = {
   ep2_single_sleepover: {
     id: "ep2_single_sleepover",
     chapter: "CHAPTER I · BONUS CHAPTER",
-    title: "Private Sleepover — 1-on-1",
+    title: "Behind Closed Doors",
     presentNPCs: [],
     render: () => {
       const girl = state.mem.singleSleepoverGirl || "maya";
@@ -938,11 +978,11 @@ const EPISODE2_PART2_SCENES = {
       if (beat === 1) {
         return {
           text: [
-            `The dorm door clicks shut behind you and ${name}, locking out the noise of the campus quad. She kicks off her shoes by the mat and drops onto the edge of the bed with an unguarded smile.`
+            `The dorm door clicks shut behind you and ${name}, sealing out the noise of the quad. She kicks off her shoes by the mat and drops onto the edge of the bed with an unguarded smile.`
           ],
           choices: [
             {
-              label: `Keep the vibe relaxed and confident—"Glad you came up instead of heading back early."`,
+              label: `"Glad you came up instead of heading back early."`,
               action: () => {
                 state.rep[girl] = (state.rep[girl] || 0) + 2;
                 applyTone("complimentary", { targetNpc: girl });
@@ -951,7 +991,7 @@ const EPISODE2_PART2_SCENES = {
               }
             },
             {
-              label: `Tease her lightly—"Careful, people might start talking if you stay past midnight."`,
+              label: `"Careful—people might start talking if you stay past midnight."`,
               action: () => {
                 state.rep[girl] = (state.rep[girl] || 0) + 2;
                 applyTone("tease", { targetNpc: girl });
@@ -979,7 +1019,7 @@ const EPISODE2_PART2_SCENES = {
               }
             },
             {
-              label: "Pull back and act cold—killing the warmth in the room.",
+              label: "\"Don't get too comfortable—I've got an early morning.\"",
               action: () => {
                 state.rep[girl] = (state.rep[girl] || 0) - 8;
                 advanceGetToKnowYouBeat();
@@ -997,7 +1037,7 @@ const EPISODE2_PART2_SCENES = {
           ],
           choices: [
             {
-              label: "Hold eye contact steadily and match her closeness.",
+              label: "Hold her gaze and match her closeness.",
               action: () => {
                 state.rep[girl] = (state.rep[girl] || 0) + 2;
                 state.aura = clamp(state.aura + 2, 0, 100);
@@ -1006,7 +1046,7 @@ const EPISODE2_PART2_SCENES = {
               }
             },
             {
-              label: "Brush her off awkwardly and check your phone.",
+              label: "Shift back and check your phone notifications.",
               action: () => {
                 state.rep[girl] = (state.rep[girl] || 0) - 8;
                 advanceGetToKnowYouBeat();
@@ -1024,7 +1064,7 @@ const EPISODE2_PART2_SCENES = {
           ],
           choices: [
             {
-              label: "Lean in and kiss her slowly—unhurried and present.",
+              label: "Lean in and kiss her slowly.",
               action: () => {
                 state.rep[girl] = (state.rep[girl] || 0) + 3;
                 advanceGetToKnowYouBeat();
@@ -1032,7 +1072,7 @@ const EPISODE2_PART2_SCENES = {
               }
             },
             {
-              label: "Turn over to the far edge of the bed and tell her you're going to sleep.",
+              label: "Roll toward the wall and pull the blanket up. \"We should get some sleep.\"",
               action: () => {
                 state.rep[girl] = (state.rep[girl] || 0) - 8;
                 advanceGetToKnowYouBeat();
@@ -1046,11 +1086,11 @@ const EPISODE2_PART2_SCENES = {
       if (beat === 5) {
         return {
           text: [
-            `${name}'s breath catches softly against your collarbone as the space between you disappears completely, testing whether the spark holds all the way through the night.`
+            `${name}'s breath catches softly against your collarbone as the last few inches between you disappear.`
           ],
           choices: [
             {
-              label: "Stay locked in with her—steady, magnetic, and completely in sync.",
+              label: "Pull her close and let the rest of the campus fade out.",
               action: () => {
                 state.rep[girl] = (state.rep[girl] || 0) + 2;
                 advanceGetToKnowYouBeat();
@@ -1061,7 +1101,6 @@ const EPISODE2_PART2_SCENES = {
         };
       }
 
-      // Beat 6: Check if she is still HOT at the end of the 6 story beats
       const stillHot = isGirlHot(girl, state);
 
       if (!state.mem.singleSleepoverResolved) {
@@ -1073,13 +1112,13 @@ const EPISODE2_PART2_SCENES = {
           recordChoiceMemory(
             `ep2_single_sleepover_bf_${girl}`,
             girl,
-            `Kept ${name} in HOT through the 1-on-1 sleepover, triggering a romantic SFW sex scene and non-negotiable boyfriend status.`
+            `Spent the night with ${name} behind closed doors; by morning, she made it clear you're officially hers.`
           );
         } else {
           recordChoiceMemory(
             `ep2_single_sleepover_cooled_${girl}`,
             girl,
-            `Lost ${name}'s HOT standing during the 1-on-1 sleepover, ending the night quietly without intimacy.`
+            `Things cooled off with ${name} before the night ended; you both fell asleep side by side without taking things further.`
           );
         }
       }
@@ -1087,15 +1126,15 @@ const EPISODE2_PART2_SCENES = {
       return {
         text: stillHot
           ? [
-              `Because you kept ${name} in HOT all the way to the final beat, the night unfolds into an intimate, unhurried romantic SFW sex scene behind closed doors.`,
-              `When morning light filters across the pillows, ${name} rests her chin against your chest with a firm, unmistakable smile: "Just so we're clear—you're my boyfriend now. Non-negotiable."`
+              `Silver streetlight stripes the sheets as the night turns quiet, unhurried, and completely yours behind the locked door.`,
+              `When morning light filters across the pillows, ${name} rests her chin against your chest her fingers still against your collarbone. "Just so we're clear—you're mine now. Non-negotiable."`
             ]
           : [
-              `Because the spark cooled before the final beat and ${name} dropped out of HOT, the two of you simply pull the blankets up and fall asleep side by side without taking things further.`
+              `Somewhere along the way, the spark cooled. The two of you pull the blankets up and fall asleep side by side without taking things further.`
             ],
         choices: [
           {
-            label: "Step out into the quiet morning quad as the night closes →",
+            label: "Step out into the quiet morning quad →",
             action: () => {
               ep2TransitionToScene("ep2_night2_close");
             }
@@ -1107,14 +1146,11 @@ const EPISODE2_PART2_SCENES = {
 
   // ==========================================================================
   // BONUS SCENE A: MULTI-PERSON SLEEPOVER (6 BEATS PER IN-SCENE PERSON)
-  // Stacked check at end: High Aura + All Girls HOT + Chloe in PURSUE (if present) +
-  // High Emotional Control + Uber Cash ($25/girl) -> Threesome/Foursome/Fivesome + Uber Home
-  // Otherwise -> Normal sleepover where everyone goes to bed
   // ==========================================================================
   ep2_sleepover_setup: {
     id: "ep2_sleepover_setup",
     chapter: "CHAPTER I · BONUS CHAPTER",
-    title: "Multi-Person Sleepover Roster",
+    title: "After-Hours Suite",
     presentNPCs: ["chloe", "maya", "brandy", "mandy"],
     render: () => {
       const rosterPool = ["chloe", "maya", "brandy", "mandy"];
@@ -1127,11 +1163,11 @@ const EPISODE2_PART2_SCENES = {
 
       return {
         text: [
-          "Before heading upstairs to the suite, the girls look to you to lock in the multi-person sleepover roster. Each girl present adds 6 story beats—and pulling off a threesome, foursome, or fivesome requires stacking High Aura, every girl HOT, Chloe in PURSUE (if present), High Emotional Control, and enough cash ($25 per girl) to call everyone an Uber home afterward."
+          "By the corner of the residence courtyard, nobody wants to head back to an empty dorm yet. Someone suggests crashing in the open suite upstairs—it's just a question of who's coming up."
         ],
         choices: [
           {
-            label: "2-Person Sleepover: Chloe & Maya (12 Story Beats total).",
+            label: "Invite Chloe and Maya up for the night.",
             action: () => {
               const group = ["chloe", "maya"];
               state.mem.sleepoverGroup = group;
@@ -1140,7 +1176,7 @@ const EPISODE2_PART2_SCENES = {
             }
           },
           {
-            label: "2-Person Sleepover: Brandy & Mandy (12 Story Beats total).",
+            label: "Invite Brandy and Mandy up for the night.",
             action: () => {
               const group = ["brandy", "mandy"];
               state.mem.sleepoverGroup = group;
@@ -1151,7 +1187,7 @@ const EPISODE2_PART2_SCENES = {
           ...(threeGroup.length >= 3
             ? [
                 {
-                  label: `3-Person Sleepover (${threeGroup.map((g) => CHARACTERS[g]?.name || g).join(", ")}) — 18 Story Beats & Threesome Check.`,
+                  label: `Bring ${threeGroup.map((g) => CHARACTERS[g]?.name || g).join(", ")} up to the suite.`,
                   action: () => {
                     state.mem.sleepoverGroup = threeGroup;
                     startGetToKnowYouArc("ep2_bonus_sleepover_arc", threeGroup[0], "ep2_night2_close", threeGroup.length * 6);
@@ -1163,7 +1199,7 @@ const EPISODE2_PART2_SCENES = {
           ...(fourGroup.length >= 4
             ? [
                 {
-                  label: `4-Person Sleepover (${fourGroup.map((g) => CHARACTERS[g]?.name || g).join(", ")}) — 24 Story Beats & Foursome Check.`,
+                  label: `Bring ${fourGroup.map((g) => CHARACTERS[g]?.name || g).join(", ")} up to the suite.`,
                   action: () => {
                     state.mem.sleepoverGroup = fourGroup;
                     startGetToKnowYouArc("ep2_bonus_sleepover_arc", fourGroup[0], "ep2_night2_close", fourGroup.length * 6);
@@ -1175,7 +1211,7 @@ const EPISODE2_PART2_SCENES = {
           ...(fiveGroup.length >= 5
             ? [
                 {
-                  label: `5-Person Sleepover (${fiveGroup.map((g) => CHARACTERS[g]?.name || g).join(", ")}) — 30 Story Beats & Fivesome Check.`,
+                  label: `Bring the whole crew (${fiveGroup.map((g) => CHARACTERS[g]?.name || g).join(", ")}) up to the suite.`,
                   action: () => {
                     state.mem.sleepoverGroup = fiveGroup;
                     startGetToKnowYouArc("ep2_bonus_sleepover_arc", fiveGroup[0], "ep2_night2_close", fiveGroup.length * 6);
@@ -1185,7 +1221,7 @@ const EPISODE2_PART2_SCENES = {
               ]
             : []),
           {
-            label: "Step back to the courtyard before locking in the roster.",
+            label: "Step back to the courtyard before locking anything in.",
             action: () => {
               ep2TransitionToScene("ep2_winding_down");
             }
@@ -1207,7 +1243,6 @@ const EPISODE2_PART2_SCENES = {
       const arc = state.activeArc || startGetToKnowYouArc("ep2_bonus_sleepover_arc", group[0], "ep2_night2_close", totalBeats);
       const beat = arc.beatIndex;
 
-      // 6 story beats per in-scene person
       const personIdx = Math.min(group.length - 1, Math.floor((beat - 1) / 6));
       const personBeat = ((beat - 1) % 6) + 1;
       const currentGirl = group[personIdx];
@@ -1215,12 +1250,12 @@ const EPISODE2_PART2_SCENES = {
 
       if (beat < totalBeats) {
         const beatScripts = [
-          `[Beat ${beat}/${totalBeats} — ${currentName} (1/6)] Inside the locked suite, ${currentName} kicks off her shoes and settles onto the floor cushions as low R&B plays from the speaker.`,
-          `[Beat ${beat}/${totalBeats} — ${currentName} (2/6)] ${currentName} trades quick, playful banter with the room while glancing across the coffee table to see how effortlessly you hold the group's attention.`,
-          `[Beat ${beat}/${totalBeats} — ${currentName} (3/6)] During a late-night card round, ${currentName} leans in close against your shoulder, letting her hand linger on your knee under the warm lamp light.`,
-          `[Beat ${beat}/${totalBeats} — ${currentName} (4/6)] Even with multiple girls sharing the same room, ${currentName}'s guard drops completely as the conversation turns candid and unhurried.`,
-          `[Beat ${beat}/${totalBeats} — ${currentName} (5/6)] ${currentName} locks eyes with you across the dim glow of the room, matching the rising electric tension without breaking frame.`,
-          `[Beat ${beat}/${totalBeats} — ${currentName} (6/6)] As ${currentName}'s spotlight beat wraps up, the whole suite feels charged—every girl present watching to see how you steer the rest of the night.`
+          `Inside the locked suite, ${currentName} kicks off her shoes and settles onto the floor cushions as low R&B plays from the desk speaker.`,
+          `${currentName} trades quick banter with the room while glancing across the coffee table to see how effortlessly you're steering the night.`,
+          `During a late-night card round, ${currentName} leans in close against your shoulder, letting her hand linger on your knee under the warm lamp light.`,
+          `Even with everyone else in the room, ${currentName}'s guard drops as the conversation turns quiet and unhurried.`,
+          `${currentName} locks eyes with you across the dim glow of the suite, matching the rising tension without breaking frame.`,
+          `As the room quiets down around ${currentName}, every girl present is watching to see how you steer the rest of the night.`
         ];
 
         return {
@@ -1230,10 +1265,10 @@ const EPISODE2_PART2_SCENES = {
               label:
                 currentGirl === "chloe"
                   ? ep2ChloeChoiceLabel(
-                      "Keep your Emotional Control sharp and match Chloe's forward PURSUE energy.",
-                      "Keep your Emotional Control sharp and hold Chloe's attention calmly in CONTROL."
+                      "Keep your composure steady and match Chloe's forward energy.",
+                      "Keep your voice low and hold Chloe's gaze calmly."
                     )
-                  : `Keep your Emotional Control sharp and hold ${currentName}'s interest.`,
+                  : `Keep the room steady and hold ${currentName}'s attention.`,
               action: () => {
                 state.rep[currentGirl] = (state.rep[currentGirl] || 0) + 1;
                 if (currentGirl === "chloe") adjustChloeMatrix(1, 1);
@@ -1245,7 +1280,6 @@ const EPISODE2_PART2_SCENES = {
         };
       }
 
-      // Final Beat: Stacked requirement check across all in-scene girls
       const uberCost = group.length * 25;
       const hasHighAura = state.aura >= 62;
       const allGirlsHot = group.every((g) => isGirlHot(g, state));
@@ -1281,7 +1315,7 @@ const EPISODE2_PART2_SCENES = {
           recordChoiceMemory(
             `ep2_sleepover_${eventLabel.toLowerCase()}`,
             group[0],
-            `Passed all stacked checks (${eventLabel}) with ${group.map((g) => CHARACTERS[g]?.name || g).join(", ")} and ordered Ubers home ($${uberCost}) afterward.`
+            `Shared an unforgettable night (${eventLabel}) with ${group.map((g) => CHARACTERS[g]?.name || g).join(", ")} and called Ubers home ($${uberCost}) before dawn.`
           );
         } else {
           state.aura = clamp(state.aura + 2, 0, 100);
@@ -1289,7 +1323,7 @@ const EPISODE2_PART2_SCENES = {
           recordChoiceMemory(
             "ep2_sleepover_normal_bed",
             group[0],
-            "Finished the multi-person sleepover beats without triggering group intimacy; everyone went to bed normally."
+            "Wrapped up the group sleepover quietly; everyone claimed blankets and went to sleep."
           );
         }
       }
@@ -1297,15 +1331,15 @@ const EPISODE2_PART2_SCENES = {
       return {
         text: groupIntimacyUnlocked
           ? [
-              `[Beat ${totalBeats}/${totalBeats} — ${eventLabel.toUpperCase()} & UBER SEND-OFF] Every stacked condition locks into place: High Aura, every girl in the room HOT, Chloe in PURSUE, High Emotional Control, and $${uberCost} ready for Ubers.`,
-              `The night escalates into an unforgettable romantic SFW ${eventLabel.toLowerCase()} behind the locked suite door—and because nobody stays overnight after a ${eventLabel.toLowerCase()}, you call Ubers ($${uberCost}) so every girl gets home safely before dawn.`
+              `Nobody bothers pretending they're tired anymore. Every glance across the dim suite lands on the same page, and the last bit of restraint dissolves behind the locked door.`,
+              `Before dawn breaks over the quad, you pull out your phone and order Ubers ($${uberCost}) so every girl makes it back to her own dorm safely.`
             ]
           : [
-              `[Beat ${totalBeats}/${totalBeats} — NORMAL SLEEPOVER] Without all stacked requirements aligned (High Aura, every girl HOT, Chloe in PURSUE, High Emotional Control, and $${uberCost} Uber fare), the night stays low-key—everyone claims pillows and blankets across the suite and goes to bed.`
+              `Somewhere past midnight the energy settles into quiet yawns and laughter. Everyone claims pillows and blankets across the suite and drifts off to sleep.`
             ],
         choices: [
           {
-            label: "Head out into the quiet morning quad as the sleepover wraps →",
+            label: "Head out into the quiet morning quad →",
             action: () => {
               ep2TransitionToScene("ep2_night2_close");
             }
@@ -1317,13 +1351,6 @@ const EPISODE2_PART2_SCENES = {
 
   // ==========================================================================
   // BONUS SCENE B: CHLOE ALONE SLEEPOVER ROUTER & 6-BEAT SCENE
-  // - If VIP party invite passes: option to invite her to party ->
-  //     * If Chloe is girlfriend: she refuses party & stays for 6-beat scene -> choice of Cuddle OR SFW sex scene
-  //     * If not girlfriend: routes to bonus party scene with Max (ep2_vip_with_chloe)
-  // - If not girlfriend & no party invite (or skipped): default 6-beat scene with Chloe ->
-  //     * Checks SleptWithChloe first, then rejectedBoyfriend:
-  //         - If SleptWithChloe === false: High Tension -> SFW sex scene; else High Comfort -> Cuddle; else Separate beds
-  //         - If SleptWithChloe === true && rejectedBoyfriend: High Comfort -> Warm end; else she cries, leaves, & calls you a womanizer
   // ==========================================================================
   ep2_chloe_alone_sleepover_router: {
     id: "ep2_chloe_alone_sleepover_router",
@@ -1345,7 +1372,7 @@ const EPISODE2_PART2_SCENES = {
           ...(hasPartyInvite
             ? [
                 {
-                  label: "Invite Chloe to the VIP Mixer Party.",
+                  label: "\"Want to crash that VIP Mixer upstairs with me?\"",
                   action: () => {
                     if (isGirlfriend) {
                       state.mem.chloeAloneMode = "gf_refused_party";
@@ -1361,7 +1388,7 @@ const EPISODE2_PART2_SCENES = {
               ]
             : []),
           {
-            label: "Skip the party and spend the night alone with Chloe (6 Story Beats).",
+            label: "\"Skip the noise. Come back to my room for the night.\"",
             action: () => {
               state.mem.chloeAloneMode = isGirlfriend ? "gf_refused_party" : "default_matrix";
               startGetToKnowYouArc("ep2_chloe_alone_arc", "chloe", "ep2_night2_close", 6);
@@ -1394,17 +1421,17 @@ const EPISODE2_PART2_SCENES = {
           text: [
             mode === "gf_refused_party"
               ? ep2ChloeModeLine(
-                  "Chloe shakes her head with a knowing, affectionate smirk as she loops her fingers through yours. \"Forget that party—I'm already yours, and I'd rather stay locked in with you tonight.\" Inside the room, the heavy door clicks shut.",
-                  "Chloe shakes her head with a cool, self-assured smirk as she loops her fingers through yours. \"Forget that party—I'm already yours, and I'd rather stay locked in with you tonight.\" Inside the room, the heavy door clicks shut."
+                  "Chloe shakes her head looping her fingers through yours without letting go. \"Forget that party—I'm already yours, and I'd rather stay locked in with you tonight.\" Inside the room, the heavy door clicks shut.",
+                  "Chloe shakes her head with a cool, self-assured smirk, looping her fingers through yours. \"Forget that party—I'm already yours, and I'd rather stay locked in with you tonight.\" Inside the room, the heavy door clicks shut."
                 )
               : ep2ChloeModeLine(
                   "Inside the dorm room, the heavy door clicks shut, sealing out the campus noise. Chloe drops her leather jacket over the desk chair, kicks off her boots, and looks over at you with open curiosity.",
-                  "Inside the dorm room, the heavy door clicks shut, sealing out the campus noise. Chloe drops her leather jacket over the desk chair, kicks off her boots, and keeps her posture measured."
+                  "Inside the dorm room, the heavy door clicks shut, sealing out the campus noise. Chloe drops her leather jacket over the desk chair, kicks off her boots, and sets her phone face-up on the desk."
                 )
           ],
           choices: [
             {
-              label: "Settle in beside her as the room quiets down.",
+              label: "Drop your keys on the desk and sit beside her.",
               action: () => {
                 adjustChloeMatrix(1, 1);
                 advanceGetToKnowYouBeat();
@@ -1420,12 +1447,12 @@ const EPISODE2_PART2_SCENES = {
           text: [
             ep2ChloeModeLine(
               "Without an audience to perform for, Chloe's sharp campus armor softens into quiet, unhurried candor as she leans toward you on the edge of the bed.",
-              "Without an audience to perform for, Chloe stays composed and observant as she sits beside you on the edge of the bed, testing whether you'll earn her trust or chase reactions."
+              "Without an audience to perform for, Chloe sits a neat foot away on the edge of the bed, hands folded in her lap, watching to see what you do next."
             )
           ],
           choices: [
             {
-              label: "Keep the banter warm and grounded—building Comfort.",
+              label: "\"You looked exhausted out there by the end. Glad you're here.\"",
               action: () => {
                 adjustChloeMatrix(3, 0);
                 advanceGetToKnowYouBeat();
@@ -1433,7 +1460,7 @@ const EPISODE2_PART2_SCENES = {
               }
             },
             {
-              label: "Hold her gaze with a slow, teasing smirk—building Tension.",
+              label: "Hold her gaze with a slow smirk. \"Still pretending you didn't want an excuse to ditch them?\"",
               action: () => {
                 adjustChloeMatrix(0, 3);
                 advanceGetToKnowYouBeat();
@@ -1451,7 +1478,7 @@ const EPISODE2_PART2_SCENES = {
           ],
           choices: [
             {
-              label: "Give her an honest, grounded critique that shows you actually pay attention.",
+              label: "\"These spreads actually have a point of view. Stop hiding them behind your major.\"",
               action: () => {
                 adjustChloeMatrix(3, 1);
                 advanceGetToKnowYouBeat();
@@ -1469,7 +1496,7 @@ const EPISODE2_PART2_SCENES = {
           ],
           choices: [
             {
-              label: "Close the distance slowly—letting the moment breathe.",
+              label: "Close the distance slowly without rushing.",
               action: () => {
                 adjustChloeMatrix(1, 2);
                 advanceGetToKnowYouBeat();
@@ -1487,7 +1514,7 @@ const EPISODE2_PART2_SCENES = {
           ],
           choices: [
             {
-              label: "Stay present with her as the final beat of the night arrives.",
+              label: "Stay right there with her.",
               action: () => {
                 advanceGetToKnowYouBeat();
                 goToScene("ep2_chloe_alone_sleepover");
@@ -1497,15 +1524,14 @@ const EPISODE2_PART2_SCENES = {
         };
       }
 
-      // Beat 6: Resolution
       if (mode === "gf_refused_party") {
         return {
           text: [
-            "With Chloe already your girlfriend and refusing the VIP party to stay with you, the end of the night is completely your call."
+            "With the door locked and the rest of campus shut out, Chloe rests her forehead lightly against yours, waiting on your lead."
           ],
           choices: [
             {
-              label: "Pull her close for a warm, unhurried Cuddle through the night.",
+              label: "Pull her under the blanket and hold her close until morning.",
               action: () => {
                 adjustChloeMatrix(4, 1);
                 recordChoiceMemory("ep2_chloe_gf_cuddle", "chloe", "Chloe turned down the VIP party to stay with you and spent the night cuddling.");
@@ -1513,11 +1539,11 @@ const EPISODE2_PART2_SCENES = {
               }
             },
             {
-              label: "Initiate an intimate, romantic SFW sex scene with Chloe.",
+              label: "Kiss her deeply and let the rest of the night unfold.",
               action: () => {
                 state.mem.sleptWithChloe = true;
                 adjustChloeMatrix(3, 4);
-                recordChoiceMemory("ep2_chloe_gf_sfw", "chloe", "Chloe turned down the VIP party to stay with you and shared a romantic SFW sex scene.");
+                recordChoiceMemory("ep2_chloe_gf_sfw", "chloe", "Chloe turned down the VIP party to stay with you behind closed doors.");
                 ep2TransitionToScene("ep2_night2_close");
               }
             }
@@ -1525,7 +1551,6 @@ const EPISODE2_PART2_SCENES = {
         };
       }
 
-      // Default Chloe sleepover (not girlfriend): check SleptWithChloe first, then rejectedBoyfriend
       const sleptWithChloe = ep2SleptWithChloe();
       const rejectedBf = ep2RejectedChloeBoyfriend();
       const highTension = state.tension >= 24;
@@ -1537,15 +1562,15 @@ const EPISODE2_PART2_SCENES = {
             state.mem.chloeAloneResolved = true;
             state.mem.sleptWithChloe = true;
             adjustChloeMatrix(2, 4);
-            recordChoiceMemory("ep2_chloe_first_sfw", "chloe", "Hit High Tension after the 6-beat sleepover with Chloe and triggered a romantic SFW sex scene.");
+            recordChoiceMemory("ep2_chloe_first_sfw", "chloe", "Shared an intimate night with Chloe behind closed doors.");
           }
           return {
             text: [
-              "Because you hadn't slept with Chloe yet and pushed her Tension high by the end of the sixth beat, the last bit of restraint snaps—unfolding into a charged, romantic SFW sex scene before morning light breaks over the room."
+              "The last bit of restraint between you snaps—warm hands tangling at your collar, breathless laughter swallowed against your mouth as the night unfolds behind closed doors until morning light breaks across the blinds."
             ],
             choices: [
               {
-                label: "Step out into the morning quad as the night closes →",
+                label: "Step out into the morning quad →",
                 action: () => {
                   ep2TransitionToScene("ep2_night2_close");
                 }
@@ -1558,15 +1583,15 @@ const EPISODE2_PART2_SCENES = {
           if (!state.mem.chloeAloneResolved) {
             state.mem.chloeAloneResolved = true;
             adjustChloeMatrix(4, 0);
-            recordChoiceMemory("ep2_chloe_cuddle_end", "chloe", "Reached High Comfort with Chloe after the 6-beat sleepover, ending in a warm cuddle.");
+            recordChoiceMemory("ep2_chloe_cuddle_end", "chloe", "Spent the night in a quiet, unguarded cuddle with Chloe.");
           }
           return {
             text: [
-              "Tension stayed below the threshold, but your High Comfort with Chloe carries the night—she curls up against your chest under the blankets for a quiet, unguarded cuddle until dawn."
+              "Neither of you pushes for more—Chloe simply curls against your chest under the blankets, trading quiet jokes in the dark until dawn."
             ],
             choices: [
               {
-                label: "Step out into the morning quad as the night closes →",
+                label: "Step out into the morning quad →",
                 action: () => {
                   ep2TransitionToScene("ep2_night2_close");
                 }
@@ -1577,15 +1602,15 @@ const EPISODE2_PART2_SCENES = {
 
         if (!state.mem.chloeAloneResolved) {
           state.mem.chloeAloneResolved = true;
-          recordChoiceMemory("ep2_chloe_separate_beds", "chloe", "Neither High Tension nor High Comfort passed with Chloe; ended in a separate-bed sleepover.");
+          recordChoiceMemory("ep2_chloe_separate_beds", "chloe", "Kept things distant with Chloe; ended in separate beds.");
         }
         return {
           text: [
-            "With neither High Tension nor High Comfort locked in by the final beat, Chloe offers a polite goodnight and takes the separate bed across the room—leaving the night unfinished."
+            "The moment never quite catches. Chloe offers a polite goodnight and takes the separate bed across the room, leaving the air between you unfinished."
           ],
           choices: [
             {
-              label: "Step out into the morning quad as the night closes →",
+              label: "Step out into the morning quad →",
               action: () => {
                 ep2TransitionToScene("ep2_night2_close");
               }
@@ -1594,18 +1619,17 @@ const EPISODE2_PART2_SCENES = {
         };
       }
 
-      // SleptWithChloe === true
       if (rejectedBf && !highComfort) {
         if (!state.mem.chloeAloneResolved) {
           state.mem.chloeAloneResolved = true;
           adjustChloeMatrix(-8, -6);
           state.rep.chloe -= 8;
           state.mem.bitter_meltdown = true;
-          recordChoiceMemory("ep2_chloe_womanizer_walkout", "chloe", "Slept with Chloe previously, rejected boyfriend status, and lacked High Comfort—she cried, called you a womanizer, and walked out.");
+          recordChoiceMemory("ep2_chloe_womanizer_walkout", "chloe", "Chloe snapped over the mixed signals after you turned down being her boyfriend, called you a womanizer, and walked out.");
         }
         return {
           text: [
-            "Because you already slept with Chloe, rejected being her boyfriend, and didn't build High Comfort by the sixth beat, the weight of it hits her all at once.",
+            "As the room goes quiet, the weight of everything left unsaid hits her all at once.",
             "Tears spill down Chloe's cheeks as she grabs her jacket off the chair, her voice breaking in anger: \"You already got what you wanted and couldn't even call me yours—you're just a womanizer.\" She walks out and slams the door behind her."
           ],
           choices: [
@@ -1622,15 +1646,15 @@ const EPISODE2_PART2_SCENES = {
       if (!state.mem.chloeAloneResolved) {
         state.mem.chloeAloneResolved = true;
         adjustChloeMatrix(4, 2);
-        recordChoiceMemory("ep2_chloe_high_comfort_stay", "chloe", "Maintained High Comfort with Chloe after sleeping together previously; she stayed the night calmly.");
+        recordChoiceMemory("ep2_chloe_high_comfort_stay", "chloe", "Chloe stayed the night calmly despite turning down the boyfriend label earlier.");
       }
       return {
         text: [
-          "Because you held High Comfort with Chloe even after turning down the boyfriend label earlier, she stays curled beside you through the night without drama—resting her head on your shoulder until morning."
+          "Even with everything left undefined between you, Chloe stays curled beside you through the night without drama—resting her head on your shoulder until morning."
         ],
         choices: [
           {
-            label: "Step out into the morning quad as the night closes →",
+            label: "Step out into the morning quad →",
             action: () => {
               ep2TransitionToScene("ep2_night2_close");
             }
@@ -1657,12 +1681,12 @@ const EPISODE2_PART2_SCENES = {
         state.presentNPCs = ["ally"];
         return {
           text: [
-            "Following the anonymous message from the end of Episode One past the velvet rope of the VIP Mixer, a sharp-dressed second-year girl with sleek dark hair and an eager, spotlight-seeking grin waves you over.",
-            "\"I'm Ally,\" she says, leaning close with an over-practiced 'so different from other girls' smile. \"I actually put this whole VIP party together—and I'm the one who sent that anonymous invite because I've been hearing good rumors about you. Honestly, half the upperclassmen here—especially Tanya—act way too uptight.\""
+            "You flash the encrypted Night One code at the velvet rope and step into the rooftop lounge. Before the door shuts behind you, a sharp-dressed second-year girl with sleek dark hair waves you over from the bar.",
+            "\"You actually made it,\" she says, stepping in close enough to smell vanilla and expensive perfume. \"I'm Ally. I'm the one who sent that message—everybody else on this floor just chases Tanya around for council favors, and honestly? I'd rather talk to someone who didn't have to beg for a wristband.\""
           ],
           choices: [
             {
-              label: "\"Appreciate the invite, Ally. You went all out setting this lounge up.\"",
+              label: "\"Appreciate the invite, Ally. You set up a hell of a room.\"",
               action: () => {
                 state.rep.ally = (state.rep.ally || 0) + 4;
                 applyTone("complimentary", { targetNpc: "ally" });
@@ -1671,7 +1695,7 @@ const EPISODE2_PART2_SCENES = {
               }
             },
             {
-              label: "\"Good rumors travel fast around here—or you just like curating your own crowd.\"",
+              label: "\"Anonymous texts at midnight—you like keeping people guessing, don't you?\"",
               action: () => {
                 state.rep.ally = (state.rep.ally || 0) + 4;
                 applyTone("tease", { targetNpc: "ally" });
@@ -1687,11 +1711,11 @@ const EPISODE2_PART2_SCENES = {
         state.presentNPCs = ["ally"];
         return {
           text: [
-            "Ally waves off a waiter with a breezy flick of her wrist, tilting her head so her sleek hair catches the warm lounge light. \"Most guys here just try to impress Tanya to look important,\" she says, slipping into an eager pick-me pitch. \"I'm not like those stiff council types at all—I actually pay attention when someone stands out.\""
+            "Ally waves off a passing tray without looking, angling her shoulder so she's blocking the aisle between you and the rest of the lounge. \"Most girls up here spend half the night trying to get Tanya to notice their outfits,\" she says with a bright, practiced laugh, resting her fingertips lightly on your forearm. \"It's exhausting. I actually pay attention when someone stands out.\""
           ],
           choices: [
             {
-              label: "\"So throwing a rival VIP party is your way of proving you don't need the council title.\"",
+              label: "\"So throwing a rival party is how you prove you don't need Tanya's table.\"",
               action: () => {
                 state.rep.ally = (state.rep.ally || 0) + 3;
                 state.control = clamp(state.control + 2, 0, 100);
@@ -1700,7 +1724,7 @@ const EPISODE2_PART2_SCENES = {
               }
             },
             {
-              label: "\"Fair enough—you definitely know how to get yourself noticed in a room.\"",
+              label: "\"Fair enough. You definitely know how to get a room's attention.\"",
               action: () => {
                 state.rep.ally = (state.rep.ally || 0) + 3;
                 state.aura = clamp(state.aura + 2, 0, 100);
@@ -1716,7 +1740,7 @@ const EPISODE2_PART2_SCENES = {
         state.presentNPCs = ["ally"];
         return {
           text: [
-            "Bass thumps softly behind the glass partition while Ally leans against the high bar, watching how effortlessly you hold the room's attention. \"I knew the rumors weren't exaggerating,\" she says softly, dropping her voice just enough to feel conspiratorial. \"Most people talk big until the lights actually come on.\""
+            "Bass thumps softly behind the glass partition while Ally leans against the high bar, watching how you carry yourself under the amber lights. \"I knew the rumors weren't exaggerating,\" she murmurs, lowering her voice so you have to lean in. \"Most people talk big until the lights actually come on.\""
           ],
           choices: [
             {
@@ -1729,7 +1753,7 @@ const EPISODE2_PART2_SCENES = {
               }
             },
             {
-              label: "\"Good thing I showed up to test the theory then.\"",
+              label: "\"Good thing I showed up to test the theory, then.\"",
               action: () => {
                 state.rep.ally = (state.rep.ally || 0) + 3;
                 state.aura = clamp(state.aura + 2, 0, 100);
@@ -1745,7 +1769,7 @@ const EPISODE2_PART2_SCENES = {
         state.presentNPCs = ["ally"];
         return {
           text: [
-            "Ally smiles brightly as she glances across the VIP lounge toward the far balcony where Tanya is speaking with upperclassmen. \"Letting Tanya think she runs every social circle on campus gets old fast,\" Ally murmurs, sliding a glass closer to you. \"Glad you're on my side of the room tonight.\""
+            "Ally glances across the lounge toward the far balcony where Tanya is speaking with two committee chairs. \"Letting Tanya think she runs every social circle on campus gets old fast,\" Ally says, sliding a glass closer to you. \"Glad you're on my side of the room tonight.\""
           ],
           choices: [
             {
@@ -1759,16 +1783,16 @@ const EPISODE2_PART2_SCENES = {
         };
       }
 
-      // Beats 5–10: Brandon interrupts -> 6-Beat Three-Way Dialogue with Memory Check (Unmet / Friend / Foe)
+      // Beats 5–10: Brandon interrupts -> 6-Beat Three-Way Dialogue
       state.presentNPCs = ["ally", "brandon"];
 
       if (beat === 5) {
         const brandonIntro =
           brandonStanding === "unmet"
-            ? "Before you can answer, a tall guy with tapered locs and wired headphones slung low steps up to the bar—Brandon, someone you haven't crossed paths with until tonight. He sizes you and Ally up with a loose, unbothered grin."
+            ? "Before you can answer, a tall guy with tapered locs and wired headphones slung low steps up to the bar—someone you haven't crossed paths with until tonight. He sizes you and Ally up both thumbs hooked in his pockets."
             : brandonStanding === "foe"
-              ? "Before you can answer, Brandon steps into the circle with his tapered locs and headphones—and because you've got bad blood with him, his eyes narrow the second he spots you next to Ally."
-              : "Before you can answer, Brandon strolls up with his tapered locs and headphones—and since you're on friendly terms with him, he gives you a quick, knowing nod before looking at Ally.";
+              ? "Before you can answer, Brandon steps into the circle with his tapered locs and headphones—and the second he spots you next to Ally, his grin flattens."
+              : "Before you can answer, Brandon strolls up with his tapered locs and headphones—and gives you a quick, knowing nod before looking at Ally.";
 
         return {
           text: [
@@ -1777,7 +1801,7 @@ const EPISODE2_PART2_SCENES = {
           ],
           choices: [
             {
-              label: "Answer Brandon cleanly and keep Ally engaged in the three-way banter.",
+              label: "\"Didn't realize the guest list was public knowledge already.\"",
               action: () => {
                 if (brandonStanding === "friend") state.rep.brandon += 2;
                 advanceGetToKnowYouBeat();
@@ -1803,7 +1827,7 @@ const EPISODE2_PART2_SCENES = {
           ],
           choices: [
             {
-              label: "Respond to Brandon's angle with calm, steady composure.",
+              label: "\"Always plenty of critics when the room fills up, Brandon.\"",
               action: () => {
                 state.control = clamp(state.control + 2, 0, 100);
                 advanceGetToKnowYouBeat();
@@ -1820,16 +1844,16 @@ const EPISODE2_PART2_SCENES = {
             ? "Brandon presses his point, testing whether you'll lose your temper in front of Ally and half the VIP crowd."
             : brandonStanding === "friend"
               ? "Brandon tosses a dry remark about campus politics and Tanya's side of the room, letting you set the pace."
-              : "Brandon leans back against the rail, watching how you carry your posture and word choice under three-way scrutiny.";
+              : "Brandon leans back against the rail, watching how you carry yourself under three-way scrutiny.";
 
         return {
           text: [
             brandonBeat7,
-            "Ally watches your reaction closely, clearly weighing whether your confidence holds up when someone else steps into the conversation."
+            "Ally watches your face closely, weighing whether you actually belong at the center of the room or if you're just talking."
           ],
           choices: [
             {
-              label: "Keep your words sharp, grounded, and unhurried.",
+              label: "\"Let Tanya keep her clipboard. Tonight's about who actually owns the room.\"",
               action: () => {
                 state.mastery = clamp(state.mastery + 2, 0, 100);
                 advanceGetToKnowYouBeat();
@@ -1843,11 +1867,11 @@ const EPISODE2_PART2_SCENES = {
       if (beat === 8) {
         return {
           text: [
-            "The three-way exchange peaks near the terrace doors as music pulses from the lounge. Brandon grins and nods toward the exit: \"Alright, I'm heading out toward the residence wing—let's see who's actually moving when the night wraps.\""
+            "The three-way exchange peaks near the terrace doors as music pulses from the lounge. Brandon grins and nods toward the exit. \"Alright, I'm heading out toward the residence wing—let's see who's actually moving when the night wraps.\""
           ],
           choices: [
             {
-              label: "Hold your ground beside Ally as Brandon steps back.",
+              label: "Hold your spot beside Ally as Brandon steps back.",
               action: () => {
                 advanceGetToKnowYouBeat();
                 goToScene("ep2_vip_ally");
@@ -1866,14 +1890,14 @@ const EPISODE2_PART2_SCENES = {
         return {
           text: [
             passedAllThree
-              ? "Ally looks at you with unmistakable excitement—your Mastery, Aura, and Emotional Control all held steady through the entire interruption, making you stand head and shoulders above everyone else in the room. \"Forget the rest of this party,\" Ally whispers, taking your hand. \"Come back to my dorm with me.\""
-              : "The moment slips—whether from Aura, Mastery, or Emotional Control falling short under the pressure, Ally's eager smile falters as Brandon steps right back beside her. \"Actually, I'm going to head out with Brandon for a bit,\" Ally says quickly, turning toward him."
+              ? "Ally's practiced lounge smile drops into something smaller—her fingers catch your sleeve before she thinks better of it. \"Forget the rest of this party,\" Ally whispers, sliding her fingers into yours. \"Come back to my dorm with me.\""
+              : "The moment slips. Under the pressure, your timing falters just enough—and Ally's bright smile cools as Brandon steps right back beside her. \"Actually, I'm going to head out with Brandon for a bit,\" Ally says quickly, turning toward him."
           ],
           choices: [
             {
               label: passedAllThree
-                ? "Go with Ally to her dorm for a private night together."
-                : "Watch Ally walk out of the lounge with Brandon.",
+                ? "\"Lead the way.\""
+                : "\"See you around, Ally.\"",
               action: () => {
                 state.mem.allyPassedCheck = passedAllThree;
                 advanceGetToKnowYouBeat();
@@ -1894,25 +1918,25 @@ const EPISODE2_PART2_SCENES = {
         if (passedAllThree) {
           state.rep.ally = (state.rep.ally || 0) + 6;
           state.aura = clamp(state.aura + 3, 0, 100);
-          recordChoiceMemory("ep2_vip_ally_dorm_sfw", "ally", "Passed Mastery, Aura, and Emotional Control checks at the VIP Mixer and went to Ally's dorm for a romantic SFW scene regardless of Chloe status.");
+          recordChoiceMemory("ep2_vip_ally_dorm_sfw", "ally", "Outlasted Brandon's interruption at the VIP Mixer and went back to Ally's dorm for the night.");
         } else {
           state.rep.ally = (state.rep.ally || 0) - 3;
           state.rep.brandon += 3;
-          recordChoiceMemory("ep2_vip_ally_left_with_brandon", "ally", "Missed a stat check during the three-way exchange at the VIP Mixer and watched Ally leave with Brandon.");
+          recordChoiceMemory("ep2_vip_ally_left_with_brandon", "ally", "Lost the room during Brandon's interruption at the VIP Mixer and watched Ally leave with him.");
         }
       }
 
       return {
         text: passedAllThree
           ? [
-              "Inside Ally's dorm room, the noise of the VIP Mixer fades behind the locked door regardless of whether you're with Chloe or not. Ally's pick-me bravado softens into close, unhurried warmth as the night unfolds into a romantic SFW intimacy scene before morning light breaks over the room."
+              "Inside Ally's dorm room, the noise of the VIP Mixer fades behind the locked door. Her practiced lounge bravado melts into close, unhurried warmth—tangled hands, silver streetlight across the sheets, and no one else on campus in the room until morning."
             ]
           : [
-              "Ally slips her arm through Brandon's and heads toward the lounge doors, leaving you behind as the music hums on—closing out the VIP Mixer on a sharp turn."
+              "Ally slips her arm through Brandon's and heads toward the lounge doors, leaving you behind as the music hums on."
             ],
         choices: [
           {
-            label: "Walk back across the quiet quad as the night closes →",
+            label: "Walk back across the quiet quad →",
             action: () => {
               ep2TransitionToScene("ep2_night2_close");
             }
@@ -1935,15 +1959,15 @@ const EPISODE2_PART2_SCENES = {
       const beat = arc.beatIndex;
 
       const soloVipBeats = [
-        "Entering the invite-only VIP Mixer Party alone on sheer High Aura, you step past the velvet rope into the rooftop Student Union lounge where warm amber uplighting reflects off the glass balcony.",
-        "Tanya stands near the terrace rail in a tailored black dress, dark-skinned Haitian poise commanding the upper-class crowd—and she immediately spots you walking in solo.",
-        "Before you can cross the floor, Nate steps into your path swirling a glass, tight-lipped and determined to sabotage your standing in front of Tanya.",
-        "\"Didn't realize they were handing out charity passes to freshers tonight,\" Nate says loudly enough for two nearby committee chairs to turn their heads.",
-        "You don't take the bait—you answer with one razor-dry, factual line that exposes Nate's insecure posturing without raising your voice.",
-        "Nate tries a second sabotage play ten minutes later, 'accidentally' spilling tonic near your sleeve and blaming fresher clumsiness—only for Tanya to step in directly.",
-        "\"Enough, Nate,\" Tanya says icily, dismissing him with a single look before turning her full attention to you. \"I've watched him pull that stunt all week. You're the first person who didn't flinch.\"",
+        "Walking up to the rooftop Student Union lounge alone, the bouncer glances at your face once and unhooks the velvet rope without asking for a pass. Warm amber uplighting reflects off the glass balcony.",
+        "Tanya stands near the terrace rail in a tailored black dress, commanding the upper-class crowd without raising her voice—and she spots you walking in solo.",
+        "Before you can cross the floor, Nate steps into your path swirling a glass, tight-lipped and ready to embarrass you in front of Tanya.",
+        "\"Didn't realize they were handing out charity passes to freshers tonight,\" Nate says loudly enough for two committee chairs to turn their heads.",
+        "You glance down at his glass, then back at his face without shifting your stance. \"If they're handing out charity passes, Nate, you must've been first in line.\" Two committee chairs behind him choke on their drinks.",
+        "Nate tries a second play ten minutes later, 'accidentally' tipping tonic near your sleeve and blaming fresher clumsiness—only for Tanya to step straight between you.",
+        "\"Enough, Nate,\" Tanya says, not raising her voice as she cuts him off with one look before turning her full attention to you. \"I've watched him pull that stunt all week. You're the first person who didn't flinch.\"",
         "Tanya walks with you out to the quiet north balcony away from the DJ booth, trading candid thoughts on running the campus council and cutting through fake prestige.",
-        "Under the city lights overlooking the quad, Tanya leans against the glass rail beside you—composed, magnetic, and unmistakably drawn to your seriousness.",
+        "Under the city lights overlooking the quad, Tanya leans against the glass rail beside you—setting her clipboard down on the ledge for the first time all night.",
         "You close out the VIP Mixer exclusively with Tanya, stepping out past midnight with the Student Council President firmly in your corner."
       ];
 
@@ -1960,7 +1984,9 @@ const EPISODE2_PART2_SCENES = {
           text: [soloVipBeats[beat - 1]],
           choices: [
             {
-              label: "Hold your frame—serious, unbothered, and sharper than Nate's sabotage.",
+              label: beat === 4
+                ? "\"If they're handing out charity passes, Nate, you must've been first in line.\""
+                : "Hold your ground and keep the conversation moving.",
               action: () => {
                 applyTone("factual", { targetNpc: "tanya" });
                 advanceGetToKnowYouBeat();
@@ -1987,8 +2013,6 @@ const EPISODE2_PART2_SCENES = {
 
   // ==========================================================================
   // BONUS SCENE C2: VIP MIXER PARTY — GO WITH CHLOE (10 BEATS: MAX RIVALRY)
-  // Low Aura -> Max leaves w/ Chloe; High Aura + High Control & Mastery -> Chloe stays;
-  // High Aura + Low Control -> Trigger Fight Max option (guaranteed loss)
   // ==========================================================================
   ep2_vip_with_chloe: {
     id: "ep2_vip_with_chloe",
@@ -2000,25 +2024,26 @@ const EPISODE2_PART2_SCENES = {
       const beat = arc.beatIndex;
       const meetsAura = state.aura >= 62;
       const lowControl = state.control < 58;
+      const meetsMastery = state.mastery >= 56;
 
       if (beat <= 4) {
         const earlyBeats = [
           ep2ChloeModeLine(
             "You walk past the velvet rope into the VIP Mixer with Chloe at your side, her leather jacket draped over her shoulders, golden hair catching the lounge lights, and her hand brushing lightly against yours.",
-            "You walk past the velvet rope into the VIP Mixer with Chloe at your side, her leather jacket draped over her shoulders, golden hair catching the lounge lights, and her posture composed and poised."
+            "You walk past the velvet rope into the VIP Mixer with Chloe at your side, her leather jacket draped over her shoulders, golden hair catching the lounge lights, her hands tucked neatly into her pockets."
           ),
           "Within three minutes of grabbing drinks near the terrace, Max strolls over in his bright Australian drawl, flashing an easy grin straight at Chloe. \"Knew you'd make the VIP list, Chloe. Mind if I join the table?\"",
           "Max pulls up a stool right beside Chloe's shoulder, subtly angling his body to box you out of the conversation while talking up his track finals.",
           ep2ChloeModeLine(
-            "Chloe glances between you and Max under lowered lashes with an expectant spark—waiting to see how you answer when another guy presses his angle.",
-            "Chloe glances between you and Max under lowered lashes with cool, calculating scrutiny—waiting to see how you hold frame when another guy presses his angle."
+            "Chloe glances between you and Max under lowered lashes resting her chin lightly on her knuckles—waiting to see how you answer when another guy presses his angle.",
+            "Chloe glances between you and Max under lowered lashes with cool scrutiny—waiting to see how you hold the table when another guy presses his angle."
           )
         ];
         return {
           text: [earlyBeats[beat - 1]],
           choices: [
             {
-              label: "Hold your ground at the table and read the room.",
+              label: "Hold your seat at the table and watch Max's angle.",
               action: () => {
                 advanceGetToKnowYouBeat();
                 goToScene("ep2_vip_with_chloe");
@@ -2028,23 +2053,23 @@ const EPISODE2_PART2_SCENES = {
         };
       }
 
-      // BRANCH 1: Fail High Aura Threshold (< 62) -> Max leaves with Chloe
+      // BRANCH 1: Fail Aura Threshold (< 62) -> Max leaves with Chloe
       if (!meetsAura) {
         const lowAuraBeats = [
           "", "", "", "",
-          "Without the High Aura needed to command the VIP lounge, Max's loud track stories and effortless charm slowly pull the center of gravity toward his side of the table.",
+          "Max's loud track stories and effortless charm slowly pull the center of gravity toward his side of the table.",
           "You try cutting into the banter, but your timing lands half a beat late while Max keeps Chloe laughing.",
           "Chloe checks her phone, offers you a polite, distant half-smile, and stands up as Max grabs his jacket.",
           "\"Heading down to grab food with Max before the kitchen closes,\" Chloe says smoothly—and walks out of the VIP lounge beside him.",
           "You stand alone by the terrace rail watching the elevator doors slide shut.",
-          "VIP MIXER OUTCOME — Failing the High Aura threshold let Max outshine you and leave with Chloe."
+          "Left alone on the rooftop terrace, you watch Max and Chloe disappear into the elevator without looking back."
         ];
 
         if (beat === 10 && !state.mem.vipChloeResolved) {
           state.mem.vipChloeResolved = true;
           adjustChloeMatrix(-5, -6);
           state.rep.max += 4;
-          recordChoiceMemory("ep2_vip_max_took_chloe", "chloe", "Failed the High Aura check at the VIP Mixer; Max left with Chloe.");
+          recordChoiceMemory("ep2_vip_max_took_chloe", "chloe", "Lost the room at the VIP Mixer; Max outshone you and left with Chloe.");
         }
 
         if (beat < 10) {
@@ -2066,7 +2091,7 @@ const EPISODE2_PART2_SCENES = {
           text: [lowAuraBeats[9]],
           choices: [
             {
-              label: "Walk back across the quiet quad as the night closes →",
+              label: "Walk back across the quiet quad →",
               action: () => {
                 ep2TransitionToScene("ep2_night2_close");
               }
@@ -2075,16 +2100,16 @@ const EPISODE2_PART2_SCENES = {
         };
       }
 
-      // BRANCH 2: High Aura + Low Emotional Control -> Trigger Fight Max Option (Guaranteed Loss)
+      // BRANCH 2: High Aura + Low Control -> Fight Max (Guaranteed Loss)
       if (lowControl) {
         if (beat === 5) {
           return {
             text: [
-              "You have the High Aura to hold the room's eyes, but with low Emotional Control, Max's smug grin and hand grazing the back of Chloe's chair makes your jaw lock tight."
+              "Max flashes a smug grin and drapes one arm across the back of Chloe's chair, practically nudging your shoulder aside. Heat rushes straight to your jaw."
             ],
             choices: [
               {
-                label: "Snap and swing on Max right beside the VIP lounge rail (Triggers Fight — Guaranteed Loss).",
+                label: "Snap and swing on Max right there beside the lounge rail.",
                 action: () => {
                   state.mem.foughtMax = true;
                   advanceGetToKnowYouBeat();
@@ -2092,7 +2117,7 @@ const EPISODE2_PART2_SCENES = {
                 }
               },
               {
-                label: "Let your temper boil over publicly—shoving Max back as the lounge goes dead silent.",
+                label: "Shove Max's shoulder back hard enough to clear the table.",
                 action: () => {
                   state.mem.foughtMax = true;
                   advanceGetToKnowYouBeat();
@@ -2108,15 +2133,15 @@ const EPISODE2_PART2_SCENES = {
           "Max pivots on his track-trained heels before your swing even connects—clipping you cleanly across the jaw and dropping you hard onto the lounge carpet.",
           "Glasses shatter on the low table as two Student Union security guards rush in and pin your arms behind your back.",
           "Chloe stares down in stunned, cold embarrassment before turning away from the scene without a single word.",
-          "Security escorts you out the service stairwell into the cold night air with a split lip and zero dignity left.",
-          "VIP MIXER OUTCOME — Low Emotional Control baited you into fighting Max, ending in a humiliating loss in front of Chloe."
+          "Security escorts you out the service stairwell into the cold night air with a split lip.",
+          "You're left sitting on the bottom stone step outside the Union with a throbbing jaw while the party hums overhead."
         ];
 
         if (beat === 10 && !state.mem.vipChloeResolved) {
           state.mem.vipChloeResolved = true;
           state.aura = clamp(state.aura - 8, 0, 100);
           adjustChloeMatrix(-8, -8);
-          recordChoiceMemory("ep2_vip_lost_fight_max", "chloe", "Lost control at the VIP Mixer, fought Max, and got dropped and thrown out in front of Chloe.");
+          recordChoiceMemory("ep2_vip_lost_fight_max", "chloe", "Lost your temper at the VIP Mixer, fought Max, and got dropped and thrown out in front of Chloe.");
         }
 
         if (beat < 10) {
@@ -2138,7 +2163,7 @@ const EPISODE2_PART2_SCENES = {
           text: [fightLossBeats[9]],
           choices: [
             {
-              label: "Walk back across the quiet quad as the night closes →",
+              label: "Walk back across the quiet quad →",
               action: () => {
                 ep2TransitionToScene("ep2_night2_close");
               }
@@ -2147,22 +2172,69 @@ const EPISODE2_PART2_SCENES = {
         };
       }
 
-      // BRANCH 3: High Aura + High Emotional Control & Mastery -> Chloe stays with you
+      // BRANCH 3: High Aura + High Control, but Low Mastery -> Out-talked cleanly without a fight
+      if (!meetsMastery) {
+        const lowMasteryBeats = [
+          "", "", "", "",
+          "You keep your temper cool when Max drapes an arm over Chloe's chair, refusing to give him the satisfaction of a scene.",
+          "You fire back a dry remark about track athletes needing an audience—but it lands a shade too stiff, and Max just laughs it off.",
+          "\"Fair shot, mate,\" Max grins easily, turning right back to Chloe with a story that gets the whole neighboring table laughing.",
+          "Chloe checks her phone, gives you an apologetic half-shrug, and stands up as Max motions toward the elevator.",
+          "\"Catching a late bite downstairs before the kitchen closes,\" she says lightly, slipping out beside him.",
+          "You kept your cool, but Max walked out with the spotlight—and Chloe—anyway."
+        ];
+
+        if (beat === 10 && !state.mem.vipChloeResolved) {
+          state.mem.vipChloeResolved = true;
+          adjustChloeMatrix(-3, -4);
+          state.rep.max += 3;
+          recordChoiceMemory("ep2_vip_max_outtalked_chloe", "chloe", "Kept your cool at the VIP Mixer, but Max out-talked you and left with Chloe.");
+        }
+
+        if (beat < 10) {
+          return {
+            text: [lowMasteryBeats[beat - 1]],
+            choices: [
+              {
+                label: "Keep your composure as the table shifts.",
+                action: () => {
+                  advanceGetToKnowYouBeat();
+                  goToScene("ep2_vip_with_chloe");
+                }
+              }
+            ]
+          };
+        }
+
+        return {
+          text: [lowMasteryBeats[9]],
+          choices: [
+            {
+              label: "Walk back across the quiet quad →",
+              action: () => {
+                ep2TransitionToScene("ep2_night2_close");
+              }
+            }
+          ]
+        };
+      }
+
+      // BRANCH 4: High Aura + High Control + High Mastery -> Chloe stays with you
       const winChloeVipBeats = [
         "", "", "", "",
-        "With High Aura, Emotional Control, and Mastery locked in, you don't bite on Max's posturing for a second—you lean back, drop one sharp, dry line that dismantles his flex without breaking a sweat.",
-        "Max's Australian grin falters as Chloe bites back a genuine laugh, angling her chair squarely away from him and toward you.",
+        "You don't blink at Max's posturing. You lean back, swirl your glass once, and say evenly, \"Relax, Max—if you need to flex your split times to hold a conversation, the track's still open downstairs.\"",
+        "Max's Australian grin falters as a real laugh slips out of Chloe before she can catch it, angling her chair squarely away from him and toward you.",
         "Realizing he's outmatched, Max mutters an excuse about grabbing another drink and disappears into the crowd.",
-        "Alone together on the VIP terrace overlooking the quiet quad, Chloe's guarded baddie mask drops completely.",
+        "Alone together on the VIP terrace overlooking the quiet quad, Chloe lets her shoulders drop and leans against the glass beside you.",
         "She steps close against the glass rail, fingers lacing into yours as the city lights blur beneath you.",
-        "VIP MIXER OUTCOME — High Aura, Control, and Mastery kept you untouchable; Max walked away alone and Chloe stayed with you."
+        "Max walked away empty-handed, and Chloe stays pressed close beside you until the terrace lights dim."
       ];
 
       if (beat === 10 && !state.mem.vipChloeResolved) {
         state.mem.vipChloeResolved = true;
         adjustChloeMatrix(4, 4);
         state.aura = clamp(state.aura + 4, 0, 100);
-        recordChoiceMemory("ep2_vip_chloe_stayed", "chloe", "Outclassed Max at the VIP Mixer with high Aura, Control, and Mastery; Chloe stayed with you.");
+        recordChoiceMemory("ep2_vip_chloe_stayed", "chloe", "Outclassed Max cleanly at the VIP Mixer; Max bailed and Chloe stayed with you.");
       }
 
       if (beat < 10) {
@@ -2170,7 +2242,9 @@ const EPISODE2_PART2_SCENES = {
           text: [winChloeVipBeats[beat - 1]],
           choices: [
             {
-              label: "Keep your composure effortless as the night closes in.",
+              label: beat === 5
+                ? "\"If you need to flex your split times to hold a table, Max, the track's still open.\""
+                : "Keep your composure effortless as the night closes in.",
               action: () => {
                 advanceGetToKnowYouBeat();
                 goToScene("ep2_vip_with_chloe");
@@ -2184,7 +2258,7 @@ const EPISODE2_PART2_SCENES = {
         text: [winChloeVipBeats[9]],
         choices: [
           {
-            label: "Walk back across the quiet quad as the night closes →",
+            label: "Walk back across the quiet quad →",
             action: () => {
               ep2TransitionToScene("ep2_night2_close");
             }
